@@ -25,7 +25,8 @@ cd backend
 composer install
 cp .env.example .env
 php artisan key:generate
-# عبّي DB_DATABASE و DB_USERNAME و DB_PASSWORD بالـ .env
+# مع XAMPP: اعملي داتابيس humanity_db من phpMyAdmin، والـ .env جاهز (root بدون كلمة سر)
+# على هوستنجر: غيّري DB_DATABASE و DB_USERNAME و DB_PASSWORD
 php artisan migrate
 php artisan admin:create your-email@example.org   # بيسألك عن كلمة السر
 php artisan serve
@@ -66,7 +67,7 @@ VITE_API_URL=http://localhost:8000/api
 
 ### الـ API
 1. من hPanel: اعملي قاعدة MySQL (اسم القاعدة، المستخدم، كلمة السر).
-2. اعملي دومين فرعي `api` واختاري PHP 8.3 أو أحدث (Laravel 13 بدّه 8.3).
+2. اعملي دومين فرعي `api` واختاري PHP 8.2 أو أحدث (Laravel 12 بدّه 8.2).
 3. ارفعي محتوى مجلد `backend` كله على مجلد الدومين الفرعي. ملف `.htaccess` اللي بأول المجلد بيوجّه كل الطلبات لـ `public/`، فملف `.env` والكود ما بينفتحوا من المتصفح.
 4. إذا خطتك فيها SSH:
    ```bash
