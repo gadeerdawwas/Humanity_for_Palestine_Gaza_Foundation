@@ -66,7 +66,7 @@ export function AdminImpactStatsPage() {
 
     if (loadError) {
       console.error('LOAD IMPACT STATS ERROR:', loadError);
-      setError(loadError.message || 'Failed to load impact statistics.');
+      setError(loadError.message || 'فشل تحميل الإحصائيات.');
       setStats([]);
     } else {
       setStats((data as ImpactStat[]) || []);
@@ -130,7 +130,7 @@ export function AdminImpactStatsPage() {
     if (saving) return;
 
     if (!form.label_ar.trim() || !form.label_en.trim()) {
-      setError('Arabic and English labels are required.');
+      setError('العنوان بالعربية والإنجليزية مطلوب.');
       return;
     }
 
@@ -156,7 +156,7 @@ export function AdminImpactStatsPage() {
 
         if (updateError) throw updateError;
 
-        setSuccess('Impact statistic updated successfully.');
+        setSuccess('تم تحديث الإحصائية بنجاح.');
       } else {
         const { error: insertError } = await supabase
           .from('impact_stats')
@@ -164,7 +164,7 @@ export function AdminImpactStatsPage() {
 
         if (insertError) throw insertError;
 
-        setSuccess('Impact statistic added successfully.');
+        setSuccess('تمت إضافة الإحصائية بنجاح.');
       }
 
       await loadStats();
@@ -175,7 +175,7 @@ export function AdminImpactStatsPage() {
       window.setTimeout(() => setSuccess(''), 3000);
     } catch (saveError: any) {
       console.error('SAVE IMPACT STAT ERROR:', saveError);
-      setError(saveError?.message || 'Failed to save impact statistic.');
+      setError(saveError?.message || 'فشل حفظ الإحصائية.');
     } finally {
       setSaving(false);
     }
@@ -202,7 +202,7 @@ export function AdminImpactStatsPage() {
   };
 
   const handleDelete = async (stat: ImpactStat) => {
-    if (!window.confirm(`Delete "${stat.label_en}"?`)) return;
+    if (!window.confirm(`حذف "${stat.label_ar || stat.label_en}"؟`)) return;
 
     setDeletingId(stat.id);
     setError('');
@@ -219,10 +219,10 @@ export function AdminImpactStatsPage() {
         previous.filter((item) => item.id !== stat.id)
       );
 
-      setSuccess('Impact statistic deleted successfully.');
+      setSuccess('تم حذف الإحصائية بنجاح.');
       window.setTimeout(() => setSuccess(''), 3000);
     } catch (deleteError: any) {
-      setError(deleteError?.message || 'Failed to delete impact statistic.');
+      setError(deleteError?.message || 'فشل حذف الإحصائية.');
     } finally {
       setDeletingId(null);
     }
@@ -241,14 +241,14 @@ export function AdminImpactStatsPage() {
   }, [stats, search]);
 
   return (
-    <AdminLayout title="Impact Statistics">
+    <AdminLayout title="إحصائيات الأثر">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Manage Impact Statistics
+            إدارة إحصائيات الأثر
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Manage the numbers displayed in the impact section.
+            إدارة الأرقام المعروضة في قسم الأثر.
           </p>
         </div>
 
@@ -258,7 +258,7 @@ export function AdminImpactStatsPage() {
           className="flex items-center justify-center gap-2 bg-[#0C4A2E] text-white px-5 py-3 rounded-xl hover:bg-[#083A24] transition"
         >
           <Plus size={18} />
-          Add Statistic
+          إضافة إحصائية
         </button>
       </div>
 
@@ -279,21 +279,21 @@ export function AdminImpactStatsPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search impact statistics..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في الإحصائيات..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading impact statistics...
+            جاري تحميل الإحصائيات...
           </div>
         ) : filteredStats.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -301,7 +301,7 @@ export function AdminImpactStatsPage() {
               <BarChart3 className="text-[#0C4A2E]" size={27} />
             </div>
             <h3 className="font-semibold text-gray-800 mt-4">
-              No impact statistics found
+              لا يوجد إحصائيات
             </h3>
           </div>
         ) : (
@@ -337,7 +337,7 @@ export function AdminImpactStatsPage() {
                         ? 'text-green-700 bg-green-50'
                         : 'text-gray-400 bg-gray-100'
                     }`}
-                    title={stat.enabled ? 'Hide' : 'Show'}
+                    title={stat.enabled ? 'إخفاء' : 'إظهار'}
                   >
                     {stat.enabled ? <Eye size={17} /> : <EyeOff size={17} />}
                   </button>
@@ -381,7 +381,7 @@ export function AdminImpactStatsPage() {
             <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  {editing ? 'Edit Statistic' : 'Add Statistic'}
+                  {editing ? 'تعديل الإحصائية' : 'إضافة إحصائية'}
                 </h3>
               </div>
 
@@ -399,7 +399,7 @@ export function AdminImpactStatsPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Label
+                    العنوان بالإنجليزية
                   </label>
                   <input
                     name="label_en"
@@ -412,7 +412,7 @@ export function AdminImpactStatsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Label
+                    العنوان بالعربية
                   </label>
                   <input
                     name="label_ar"
@@ -428,7 +428,7 @@ export function AdminImpactStatsPage() {
               <div className="grid md:grid-cols-3 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Value
+                    القيمة
                   </label>
                   <input
                     type="number"
@@ -443,7 +443,7 @@ export function AdminImpactStatsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Suffix
+                    اللاحقة
                   </label>
                   <input
                     name="suffix"
@@ -457,7 +457,7 @@ export function AdminImpactStatsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Display Order
+                    ترتيب العرض
                   </label>
                   <input
                     type="number"
@@ -480,10 +480,10 @@ export function AdminImpactStatsPage() {
                 />
                 <div>
                   <p className="text-sm font-medium text-gray-700">
-                    Visible on Website
+                    ظاهر على الموقع
                   </p>
                   <p className="text-xs text-gray-400">
-                    Hide it without deleting it.
+                    إخفاء العنصر دون حذفه.
                   </p>
                 </div>
               </label>
@@ -501,7 +501,7 @@ export function AdminImpactStatsPage() {
                   disabled={saving}
                   className="px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -510,10 +510,10 @@ export function AdminImpactStatsPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editing
-                      ? 'Update Statistic'
-                      : 'Save Statistic'}
+                      ? 'تحديث الإحصائية'
+                      : 'حفظ الإحصائية'}
                 </button>
               </div>
             </form>

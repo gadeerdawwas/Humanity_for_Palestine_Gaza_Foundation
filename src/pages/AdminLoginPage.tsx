@@ -45,16 +45,16 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] flex items-center justify-center px-4">
+    <div dir="rtl" className="min-h-screen bg-[#F7F5EF] flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
 
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-[#0C4A2E]">
-            Admin Login
+            تسجيل دخول الإدارة
           </h1>
 
           <p className="text-gray-500 mt-2">
-            Humanity for Palestine – Gaza
+            الإنسانية من أجل فلسطين – غزة
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export function AdminLoginPage() {
 
           <div>
             <label className="block mb-2 text-sm font-medium">
-              Email
+              البريد الإلكتروني
             </label>
 
             <input
@@ -72,12 +72,13 @@ export function AdminLoginPage() {
               required
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0C4A2E]"
               placeholder="admin@example.com"
+              dir="ltr"
             />
           </div>
 
           <div>
             <label className="block mb-2 text-sm font-medium">
-              Password
+              كلمة المرور
             </label>
 
             <input
@@ -101,7 +102,7 @@ export function AdminLoginPage() {
             disabled={loading}
             className="w-full bg-[#0C4A2E] text-white py-3 rounded-lg font-semibold hover:bg-[#083A24] transition disabled:opacity-50"
           >
-            {loading ? 'Signing in...' : 'Login'}
+            {loading ? 'جاري الدخول...' : 'دخول'}
           </button>
 
         </form>

@@ -231,11 +231,11 @@ const tabs: Array<{
   label: string;
   icon: typeof Settings;
 }> = [
-  { id: 'general', label: 'General', icon: Settings },
-  { id: 'donations', label: 'Donations', icon: HeartHandshake },
-  { id: 'social', label: 'Social Media', icon: Share2 },
-  { id: 'content', label: 'Content', icon: LayoutTemplate },
-  { id: 'visibility', label: 'Visibility', icon: Eye },
+  { id: 'general', label: 'عام', icon: Settings },
+  { id: 'donations', label: 'التبرعات', icon: HeartHandshake },
+  { id: 'social', label: 'التواصل الاجتماعي', icon: Share2 },
+  { id: 'content', label: 'المحتوى', icon: LayoutTemplate },
+  { id: 'visibility', label: 'ظهور الأقسام', icon: Eye },
 ];
 
 function Toggle({
@@ -265,7 +265,7 @@ function Toggle({
       >
         <span
           className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
-            checked ? 'translate-x-6' : 'translate-x-1'
+            checked ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-1 rtl:-translate-x-1'
           }`}
         />
       </button>
@@ -333,7 +333,7 @@ export function AdminSettingsPage() {
 
       setError(
         loadError.message ||
-          'Failed to load website settings.'
+          'فشل تحميل إعدادات الموقع.'
       );
 
       setLoading(false);
@@ -403,13 +403,13 @@ export function AdminSettingsPage() {
   }) => {
     if (!file.type.startsWith('image/')) {
       throw new Error(
-        'Please select a valid image file.'
+        'يرجى اختيار ملف صورة صالح.'
       );
     }
 
     if (file.size > 8 * 1024 * 1024) {
       throw new Error(
-        'Image must be smaller than 8 MB.'
+        'يجب أن يكون حجم الصورة أقل من 8 ميجابايت.'
       );
     }
 
@@ -492,7 +492,7 @@ export function AdminSettingsPage() {
       });
 
       setSuccess(
-        'Website logo updated successfully.'
+        'تم تحديث شعار الموقع بنجاح.'
       );
 
       window.setTimeout(
@@ -507,7 +507,7 @@ export function AdminSettingsPage() {
 
       setError(
         uploadError?.message ||
-          'Failed to upload website logo.'
+          'فشل رفع شعار الموقع.'
       );
     } finally {
       setUploadingLogo(false);
@@ -536,7 +536,7 @@ export function AdminSettingsPage() {
       });
 
       setSuccess(
-        'Hero image uploaded successfully.'
+        'تم رفع صورة الواجهة بنجاح.'
       );
 
       window.setTimeout(
@@ -551,7 +551,7 @@ export function AdminSettingsPage() {
 
       setError(
         uploadError?.message ||
-          'Failed to upload hero image.'
+          'فشل رفع صورة الواجهة.'
       );
     } finally {
       setUploadingHero(false);
@@ -590,7 +590,7 @@ export function AdminSettingsPage() {
       }
 
       setSuccess(
-        'Website settings saved successfully.'
+        'تم حفظ إعدادات الموقع بنجاح.'
       );
 
       window.setTimeout(
@@ -605,7 +605,7 @@ export function AdminSettingsPage() {
 
       setError(
         saveError?.message ||
-          'Failed to save website settings.'
+          'فشل حفظ إعدادات الموقع.'
       );
     } finally {
       setSaving(false);
@@ -614,7 +614,7 @@ export function AdminSettingsPage() {
 
   if (loading) {
     return (
-      <AdminLayout title="Settings">
+      <AdminLayout title="الإعدادات">
         <div className="min-h-[450px] flex items-center justify-center">
           <div className="flex items-center gap-3 text-gray-500">
             <Loader2
@@ -622,7 +622,7 @@ export function AdminSettingsPage() {
               size={21}
             />
 
-            Loading settings...
+            جاري تحميل الإعدادات...
           </div>
         </div>
       </AdminLayout>
@@ -630,14 +630,14 @@ export function AdminSettingsPage() {
   }
 
   return (
-    <AdminLayout title="Settings">
+    <AdminLayout title="الإعدادات">
       <div className="mb-6">
         <h2 className="text-xl font-bold text-gray-800">
-          Website Settings
+          إعدادات الموقع
         </h2>
 
         <p className="text-sm text-gray-500 mt-1">
-          Manage website content, identity, donations, social accounts and visibility.
+          إدارة محتوى الموقع وهويته والتبرعات وحسابات التواصل وظهور الأقسام.
         </p>
       </div>
 
@@ -702,11 +702,11 @@ export function AdminSettingsPage() {
 
                     <div>
                       <h3 className="font-semibold text-gray-800">
-                        Website Logo
+                        شعار الموقع
                       </h3>
 
                       <p className="text-sm text-gray-500">
-                        Upload the logo used in the header and footer.
+                        ارفع الشعار الذي يظهر في أعلى الموقع وأسفله.
                       </p>
                     </div>
                   </div>
@@ -718,23 +718,23 @@ export function AdminSettingsPage() {
                           src={
                             form.site_logo_url
                           }
-                          alt="Website logo"
+                          alt="شعار الموقع"
                           className="max-w-[220px] max-h-24 object-contain"
                         />
                       ) : (
                         <span className="text-sm text-gray-400">
-                          No logo uploaded
+                          لا يوجد شعار مرفوع
                         </span>
                       )}
                     </div>
 
                     <div className="flex-1">
                       <FieldLabel>
-                        Logo Image
+                        صورة الشعار
                       </FieldLabel>
 
                       <p className="text-sm text-gray-500 mb-4">
-                        Transparent PNG, WebP or SVG works best.
+                        الأفضل PNG أو WebP أو SVG بخلفية شفافة.
                       </p>
 
                       <label
@@ -750,14 +750,14 @@ export function AdminSettingsPage() {
                               className="animate-spin"
                               size={18}
                             />
-                            Uploading...
+                            جاري الرفع...
                           </>
                         ) : (
                           <>
                             <Upload size={18} />
                             {form.site_logo_url
-                              ? 'Change Logo'
-                              : 'Upload Logo'}
+                              ? 'تغيير الشعار'
+                              : 'رفع شعار'}
                           </>
                         )}
 
@@ -775,7 +775,7 @@ export function AdminSettingsPage() {
                       </label>
 
                       <p className="text-xs text-gray-400 mt-3">
-                        Maximum file size: 8 MB.
+                        الحد الأقصى للحجم: 8 ميجابايت.
                       </p>
                     </div>
                   </div>
@@ -792,11 +792,11 @@ export function AdminSettingsPage() {
 
                     <div>
                       <h3 className="font-semibold text-gray-800">
-                        General Information
+                        معلومات عامة
                       </h3>
 
                       <p className="text-sm text-gray-500">
-                        Organization identity and contact details.
+                        هوية المؤسسة وبيانات التواصل.
                       </p>
                     </div>
                   </div>
@@ -804,7 +804,7 @@ export function AdminSettingsPage() {
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <FieldLabel>
-                        English Organization Name
+                        اسم المؤسسة بالإنجليزية
                       </FieldLabel>
 
                       <input
@@ -819,7 +819,7 @@ export function AdminSettingsPage() {
 
                     <div>
                       <FieldLabel>
-                        Arabic Organization Name
+                        اسم المؤسسة بالعربية
                       </FieldLabel>
 
                       <input
@@ -835,7 +835,7 @@ export function AdminSettingsPage() {
 
                     <div>
                       <FieldLabel>
-                        English Short Name
+                        الاسم المختصر بالإنجليزية
                       </FieldLabel>
 
                       <input
@@ -850,7 +850,7 @@ export function AdminSettingsPage() {
 
                     <div>
                       <FieldLabel>
-                        Arabic Short Name
+                        الاسم المختصر بالعربية
                       </FieldLabel>
 
                       <input
@@ -866,7 +866,7 @@ export function AdminSettingsPage() {
 
                     <div>
                       <FieldLabel>
-                        Email
+                        البريد الإلكتروني
                       </FieldLabel>
 
                       <input
@@ -882,7 +882,7 @@ export function AdminSettingsPage() {
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <FieldLabel>
-                          Phone
+                          الهاتف
                         </FieldLabel>
 
                         <Toggle
@@ -937,7 +937,7 @@ export function AdminSettingsPage() {
 
                     <div>
                       <FieldLabel>
-                        English Address
+                        العنوان بالإنجليزية
                       </FieldLabel>
 
                       <input
@@ -951,7 +951,7 @@ export function AdminSettingsPage() {
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <FieldLabel>
-                          Arabic Address
+                          العنوان بالعربية
                         </FieldLabel>
 
                         <Toggle
@@ -984,7 +984,7 @@ export function AdminSettingsPage() {
               <section className="space-y-5">
                 {[
                   {
-                    title: 'Main Campaign',
+                    title: 'الحملة الرئيسية',
                     url: 'donation_url' as const,
                     enabled:
                       'donation_enabled' as const,
@@ -1004,7 +1004,7 @@ export function AdminSettingsPage() {
                       'paypal_label_ar' as const,
                   },
                   {
-                    title: 'Secondary Campaign',
+                    title: 'الحملة الثانوية',
                     url:
                       'secondary_campaign_url' as const,
                     enabled:
@@ -1026,7 +1026,7 @@ export function AdminSettingsPage() {
                         </h3>
 
                         <p className="text-xs text-gray-400 mt-1">
-                          Configure this donation option.
+                          اضبط خيار التبرع هذا.
                         </p>
                       </div>
 
@@ -1043,8 +1043,8 @@ export function AdminSettingsPage() {
                         label={
                           form[item.enabled] ===
                           'true'
-                            ? 'Visible'
-                            : 'Hidden'
+                            ? 'ظاهر'
+                            : 'مخفي'
                         }
                       />
                     </div>
@@ -1052,7 +1052,7 @@ export function AdminSettingsPage() {
                     <div className="grid md:grid-cols-2 gap-5">
                       <div className="md:col-span-2">
                         <FieldLabel>
-                          URL
+                          الرابط
                         </FieldLabel>
 
                         <input
@@ -1068,7 +1068,7 @@ export function AdminSettingsPage() {
 
                       <div>
                         <FieldLabel>
-                          English Button Label
+                          نص الزر بالإنجليزية
                         </FieldLabel>
 
                         <input
@@ -1085,7 +1085,7 @@ export function AdminSettingsPage() {
 
                       <div>
                         <FieldLabel>
-                          Arabic Button Label
+                          نص الزر بالعربية
                         </FieldLabel>
 
                         <input
@@ -1109,11 +1109,11 @@ export function AdminSettingsPage() {
             {activeTab === 'social' && (
               <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                 <h3 className="font-semibold text-gray-800">
-                  Social Media Accounts
+                  حسابات التواصل الاجتماعي
                 </h3>
 
                 <p className="text-sm text-gray-500 mt-1 mb-6">
-                  Save social links and choose which platforms appear publicly.
+                  احفظ روابط التواصل واختر المنصات التي تظهر للزوار.
                 </p>
 
                 <div className="space-y-5">
@@ -1179,8 +1179,8 @@ export function AdminSettingsPage() {
                             form[
                               item.enabled
                             ] === 'true'
-                              ? 'Visible'
-                              : 'Hidden'
+                              ? 'ظاهر'
+                              : 'مخفي'
                           }
                         />
                       </div>
@@ -1207,7 +1207,7 @@ export function AdminSettingsPage() {
               <section className="space-y-5">
                 {[
                   {
-                    title: 'Hero',
+                    title: 'الواجهة',
                     titleEn:
                       'hero_title_en' as const,
                     titleAr:
@@ -1218,7 +1218,7 @@ export function AdminSettingsPage() {
                       'hero_subtitle_ar' as const,
                   },
                   {
-                    title: 'About',
+                    title: 'من نحن',
                     titleEn:
                       'about_title_en' as const,
                     titleAr:
@@ -1229,7 +1229,7 @@ export function AdminSettingsPage() {
                       'about_description_ar' as const,
                   },
                   {
-                    title: 'Vision',
+                    title: 'رؤيتنا',
                     titleEn:
                       'vision_title_en' as const,
                     titleAr:
@@ -1240,7 +1240,7 @@ export function AdminSettingsPage() {
                       'vision_description_ar' as const,
                   },
                   {
-                    title: 'Mission',
+                    title: 'رسالتنا',
                     titleEn:
                       'mission_title_en' as const,
                     titleAr:
@@ -1251,7 +1251,7 @@ export function AdminSettingsPage() {
                       'mission_description_ar' as const,
                   },
                   {
-                    title: 'Donation Section',
+                    title: 'قسم التبرع',
                     titleEn:
                       'donation_section_title_en' as const,
                     titleAr:
@@ -1262,7 +1262,7 @@ export function AdminSettingsPage() {
                       'donation_section_description_ar' as const,
                   },
                   {
-                    title: 'Contact Section',
+                    title: 'قسم تواصل معنا',
                     titleEn:
                       'contact_title_en' as const,
                     titleAr:
@@ -1273,7 +1273,7 @@ export function AdminSettingsPage() {
                       'contact_description_ar' as const,
                   },
                   {
-                    title: 'Footer',
+                    title: 'تذييل الموقع',
                     titleEn:
                       'copyright_en' as const,
                     titleAr:
@@ -1293,7 +1293,7 @@ export function AdminSettingsPage() {
                     </h3>
 
                     {section.title ===
-                      'Hero' && (
+                      'الواجهة' && (
                       <div className="mb-6 rounded-2xl border border-gray-100 bg-gray-50 p-5">
                         <div className="flex flex-col lg:flex-row gap-5 lg:items-center">
                           <div className="w-full lg:w-72">
@@ -1302,23 +1302,23 @@ export function AdminSettingsPage() {
                                 src={
                                   form.hero_image_url
                                 }
-                                alt="Current hero"
+                                alt="صورة الواجهة الحالية"
                                 className="w-full h-44 object-cover rounded-xl border border-gray-200 bg-white"
                               />
                             ) : (
                               <div className="w-full h-44 rounded-xl border border-dashed border-gray-300 bg-white flex items-center justify-center text-sm text-gray-400">
-                                No hero image uploaded
+                                لا يوجد صورة واجهة مرفوعة
                               </div>
                             )}
                           </div>
 
                           <div className="flex-1">
                             <FieldLabel>
-                              Hero Image
+                              صورة الواجهة
                             </FieldLabel>
 
                             <p className="text-sm text-gray-500 mb-4">
-                              Upload the main image displayed in the website hero section.
+                              ارفع الصورة الرئيسية التي تظهر في واجهة الموقع.
                             </p>
 
                             <label
@@ -1334,7 +1334,7 @@ export function AdminSettingsPage() {
                                     className="animate-spin"
                                     size={18}
                                   />
-                                  Uploading...
+                                  جاري الرفع...
                                 </>
                               ) : (
                                 <>
@@ -1342,8 +1342,8 @@ export function AdminSettingsPage() {
                                     size={18}
                                   />
                                   {form.hero_image_url
-                                    ? 'Change Image'
-                                    : 'Upload Image'}
+                                    ? 'تغيير الصورة'
+                                    : 'رفع صورة'}
                                 </>
                               )}
 
@@ -1361,7 +1361,7 @@ export function AdminSettingsPage() {
                             </label>
 
                             <p className="text-xs text-gray-400 mt-3">
-                              JPG, PNG or WebP. Maximum file size: 8 MB.
+                              JPG أو PNG أو WebP. الحد الأقصى للحجم: 8 ميجابايت.
                             </p>
                           </div>
                         </div>
@@ -1371,7 +1371,7 @@ export function AdminSettingsPage() {
                     <div className="grid md:grid-cols-2 gap-5">
                       <div>
                         <FieldLabel>
-                          English Title
+                          العنوان بالإنجليزية
                         </FieldLabel>
 
                         <input
@@ -1392,7 +1392,7 @@ export function AdminSettingsPage() {
 
                       <div>
                         <FieldLabel>
-                          Arabic Title
+                          العنوان بالعربية
                         </FieldLabel>
 
                         <input
@@ -1414,7 +1414,7 @@ export function AdminSettingsPage() {
 
                       <div>
                         <FieldLabel>
-                          English Description
+                          الوصف بالإنجليزية
                         </FieldLabel>
 
                         <textarea
@@ -1436,7 +1436,7 @@ export function AdminSettingsPage() {
 
                       <div>
                         <FieldLabel>
-                          Arabic Description
+                          الوصف بالعربية
                         </FieldLabel>
 
                         <textarea
@@ -1466,54 +1466,54 @@ export function AdminSettingsPage() {
               'visibility' && (
               <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                 <h3 className="font-semibold text-gray-800">
-                  Website Section Visibility
+                  ظهور أقسام الموقع
                 </h3>
 
                 <p className="text-sm text-gray-500 mt-1 mb-6">
-                  Turn website sections on or off without deleting their content.
+                  شغّل أقسام الموقع أو أوقفها دون حذف محتواها.
                 </p>
 
                 <div className="divide-y divide-gray-100">
                   {[
                     {
                       label:
-                        'Projects Section',
+                        'قسم المشاريع',
                       key:
                         'show_projects_section' as const,
                     },
                     {
                       label:
-                        'Gallery Section',
+                        'قسم المعرض',
                       key:
                         'show_gallery_section' as const,
                     },
                     {
                       label:
-                        'Services Section',
+                        'قسم الخدمات',
                       key:
                         'show_services_section' as const,
                     },
                     {
                       label:
-                        'About Section',
+                        'قسم من نحن',
                       key:
                         'show_about_section' as const,
                     },
                     {
                       label:
-                        'Contact Section',
+                        'قسم تواصل معنا',
                       key:
                         'show_contact_section' as const,
                     },
                     {
                       label:
-                        'Donation Section',
+                        'قسم التبرع',
                       key:
                         'show_donation_section' as const,
                     },
                     {
                       label:
-                        'Newsletter',
+                        'النشرة البريدية',
                       key:
                         'newsletter_enabled' as const,
                     },
@@ -1531,8 +1531,8 @@ export function AdminSettingsPage() {
                           {form[
                             item.key
                           ] === 'true'
-                            ? 'Currently visible on the website.'
-                            : 'Currently hidden from the website.'}
+                            ? 'ظاهر حاليًا على الموقع.'
+                            : 'مخفي حاليًا عن الموقع.'}
                         </p>
                       </div>
 
@@ -1566,12 +1566,12 @@ export function AdminSettingsPage() {
                       className="animate-spin"
                       size={18}
                     />
-                    Saving...
+                    جاري الحفظ...
                   </>
                 ) : (
                   <>
                     <Save size={18} />
-                    Save Settings
+                    حفظ الإعدادات
                   </>
                 )}
               </button>

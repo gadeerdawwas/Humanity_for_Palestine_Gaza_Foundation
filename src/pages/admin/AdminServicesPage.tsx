@@ -93,7 +93,7 @@ export function AdminServicesPage() {
 
     if (loadError) {
       console.error('LOAD SERVICES ERROR:', loadError);
-      setError(loadError.message || 'Failed to load services.');
+      setError(loadError.message || 'فشل تحميل الخدمات.');
       setServices([]);
     } else {
       setServices((data as ServiceItem[]) || []);
@@ -187,7 +187,7 @@ export function AdminServicesPage() {
 
         if (updateError) throw updateError;
 
-        setSuccess('Service updated successfully.');
+        setSuccess('تم تحديث الخدمة بنجاح.');
       } else {
         const { error: insertError } = await supabase
           .from('services')
@@ -195,7 +195,7 @@ export function AdminServicesPage() {
 
         if (insertError) throw insertError;
 
-        setSuccess('Service added successfully.');
+        setSuccess('تمت إضافة الخدمة بنجاح.');
       }
 
       await loadServices();
@@ -205,7 +205,7 @@ export function AdminServicesPage() {
       console.error('SAVE SERVICE ERROR:', saveError);
       setError(
         saveError?.message ||
-          'Failed to save service. Please try again.'
+          'فشل حفظ الخدمة. حاول مرة أخرى.'
       );
     } finally {
       setSaving(false);
@@ -214,7 +214,7 @@ export function AdminServicesPage() {
 
   const handleDelete = async (service: ServiceItem) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${service.title_en}"?`
+      `هل أنت متأكد من حذف "${service.title_ar || service.title_en}"؟`
     );
 
     if (!confirmed) return;
@@ -235,12 +235,12 @@ export function AdminServicesPage() {
         previous.filter((item) => item.id !== service.id)
       );
 
-      setSuccess('Service deleted successfully.');
+      setSuccess('تم حذف الخدمة بنجاح.');
     } catch (deleteError: any) {
       console.error('DELETE SERVICE ERROR:', deleteError);
       setError(
         deleteError?.message ||
-          'Failed to delete service. Please try again.'
+          'فشل حذف الخدمة. حاول مرة أخرى.'
       );
     } finally {
       setDeletingId(null);
@@ -263,14 +263,14 @@ export function AdminServicesPage() {
   }, [services, search]);
 
   return (
-    <AdminLayout title="Services">
+    <AdminLayout title="الخدمات">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Manage Services
+            إدارة الخدمات
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Add, edit and organize the main service areas displayed on the website.
+            أضف وعدّل ونظّم مجالات الخدمة الرئيسية المعروضة على الموقع.
           </p>
         </div>
 
@@ -280,7 +280,7 @@ export function AdminServicesPage() {
           className="flex items-center justify-center gap-2 bg-[#0C4A2E] text-white px-5 py-3 rounded-xl hover:bg-[#083A24] transition"
         >
           <Plus size={18} />
-          Add Service
+          إضافة خدمة
         </button>
       </div>
 
@@ -301,21 +301,21 @@ export function AdminServicesPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search services..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في الخدمات..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading services...
+            جاري تحميل الخدمات...
           </div>
         ) : filteredServices.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -323,10 +323,10 @@ export function AdminServicesPage() {
               <HeartHandshake className="text-[#0C4A2E]" size={26} />
             </div>
             <h3 className="font-semibold text-gray-800 mt-4">
-              No services found
+              لا يوجد خدمات
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              Add a service area to display it on the website.
+              أضف مجال خدمة ليظهر على الموقع.
             </p>
           </div>
         ) : (
@@ -335,22 +335,22 @@ export function AdminServicesPage() {
               <thead className="bg-gray-50 text-gray-500 text-sm">
                 <tr>
                   <th className="text-left px-6 py-4 font-medium">
-                    Service
+                    الخدمة
                   </th>
                   <th className="text-left px-6 py-4 font-medium">
-                    Number
+                    الرقم
                   </th>
                   <th className="text-left px-6 py-4 font-medium">
-                    Icon
+                    الأيقونة
                   </th>
                   <th className="text-left px-6 py-4 font-medium">
-                    Color
+                    اللون
                   </th>
                   <th className="text-left px-6 py-4 font-medium">
-                    Order
+                    الترتيب
                   </th>
                   <th className="text-right px-6 py-4 font-medium">
-                    Actions
+                    إجراءات
                   </th>
                 </tr>
               </thead>
@@ -408,7 +408,7 @@ export function AdminServicesPage() {
                           type="button"
                           onClick={() => openEditModal(service)}
                           className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
-                          title="Edit service"
+                          title="تعديل الخدمة"
                         >
                           <Pencil size={18} />
                         </button>
@@ -418,7 +418,7 @@ export function AdminServicesPage() {
                           onClick={() => handleDelete(service)}
                           disabled={deletingId === service.id}
                           className="p-2 rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-40"
-                          title="Delete service"
+                          title="حذف الخدمة"
                         >
                           <Trash2 size={18} />
                         </button>
@@ -438,12 +438,12 @@ export function AdminServicesPage() {
             <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  {editingService ? 'Edit Service' : 'Add Service'}
+                  {editingService ? 'تعديل الخدمة' : 'إضافة خدمة'}
                 </h3>
                 <p className="text-sm text-gray-500 mt-1">
                   {editingService
-                    ? 'Update the bilingual service details.'
-                    : 'Add a new bilingual service area.'}
+                    ? 'حدّث تفاصيل الخدمة بالعربية والإنجليزية.'
+                    : 'أضف مجال خدمة جديدًا بالعربية والإنجليزية.'}
                 </p>
               </div>
 
@@ -461,7 +461,7 @@ export function AdminServicesPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Title
+                    العنوان بالإنجليزية
                   </label>
                   <input
                     name="title_en"
@@ -474,7 +474,7 @@ export function AdminServicesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Title
+                    العنوان بالعربية
                   </label>
                   <input
                     name="title_ar"
@@ -490,7 +490,7 @@ export function AdminServicesPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Description
+                    الوصف بالإنجليزية
                   </label>
                   <textarea
                     name="description_en"
@@ -504,7 +504,7 @@ export function AdminServicesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Description
+                    الوصف بالعربية
                   </label>
                   <textarea
                     name="description_ar"
@@ -520,7 +520,7 @@ export function AdminServicesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Category Slug
+                  معرّف التصنيف
                 </label>
                 <select
                   name="category_slug"
@@ -529,18 +529,18 @@ export function AdminServicesPage() {
                   required
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none bg-white focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
                 >
-                  <option value="women-child">Women & Child</option>
-                  <option value="relief">Relief</option>
-                  <option value="education">Education</option>
-                  <option value="health">Health</option>
-                  <option value="general">General</option>
+                  <option value="women-child">المرأة والطفل</option>
+                  <option value="relief">إغاثة</option>
+                  <option value="education">تعليم</option>
+                  <option value="health">صحة</option>
+                  <option value="general">عام</option>
                 </select>
               </div>
 
               <div className="grid md:grid-cols-4 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Number
+                    الرقم
                   </label>
                   <input
                     type="number"
@@ -554,7 +554,7 @@ export function AdminServicesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Icon
+                    الأيقونة
                   </label>
                   <select
                     name="icon_name"
@@ -562,16 +562,16 @@ export function AdminServicesPage() {
                     onChange={handleChange}
                     className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none bg-white focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
                   >
-                    <option value="heart">Heart</option>
-                    <option value="hands">Hands</option>
-                    <option value="book">Book</option>
-                    <option value="plus">Plus</option>
+                    <option value="heart">قلب</option>
+                    <option value="hands">أيدٍ متشابكة</option>
+                    <option value="book">كتاب</option>
+                    <option value="plus">علامة طبية</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Accent Color
+                    اللون الثانوي
                   </label>
                   <div className="flex gap-2">
                     <input
@@ -592,7 +592,7 @@ export function AdminServicesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Display Order
+                    ترتيب العرض
                   </label>
                   <input
                     type="number"
@@ -618,7 +618,7 @@ export function AdminServicesPage() {
                   disabled={saving}
                   className="px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -627,10 +627,10 @@ export function AdminServicesPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editingService
-                      ? 'Update Service'
-                      : 'Save Service'}
+                      ? 'تحديث الخدمة'
+                      : 'حفظ الخدمة'}
                 </button>
               </div>
             </form>

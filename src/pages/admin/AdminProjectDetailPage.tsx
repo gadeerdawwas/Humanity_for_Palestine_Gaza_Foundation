@@ -39,18 +39,18 @@ type Project = {
 };
 
 const categoryLabels: Record<string, string> = {
-  women_child: 'Women & Child',
-  relief: 'Relief',
-  education: 'Education',
-  health: 'Health',
+  women_child: 'المرأة والطفل',
+  relief: 'إغاثة',
+  education: 'تعليم',
+  health: 'صحة',
 };
 
 const statusLabels: Record<string, string> = {
-  planned: 'Planned',
-  fundraising: 'Fundraising',
-  in_progress: 'In Progress',
-  ongoing: 'In Progress',
-  completed: 'Completed',
+  planned: 'مخطط',
+  fundraising: 'جمع التبرعات',
+  in_progress: 'قيد التنفيذ',
+  ongoing: 'قيد التنفيذ',
+  completed: 'مكتمل',
 };
 
 function money(value: number, currency: string) {
@@ -64,7 +64,7 @@ function money(value: number, currency: string) {
 function date(value: string | null) {
   if (!value) return '—';
 
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('ar-u-nu-latn', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -83,7 +83,7 @@ export function AdminProjectDetailPage() {
   useEffect(() => {
     const loadProject = async () => {
       if (!id) {
-        setError('Project ID is missing.');
+        setError('رقم المشروع غير موجود.');
         setLoading(false);
         return;
       }
@@ -99,7 +99,7 @@ export function AdminProjectDetailPage() {
 
       if (loadError || !data) {
         console.error('LOAD ADMIN PROJECT DETAIL ERROR:', loadError);
-        setError(loadError?.message || 'Project not found.');
+        setError(loadError?.message || 'المشروع غير موجود.');
         setProject(null);
       } else {
         setProject(data as Project);
@@ -115,7 +115,7 @@ export function AdminProjectDetailPage() {
     if (!project || deleting) return;
 
     const confirmed = window.confirm(
-      `Delete "${project.title_en}" permanently?`
+      `حذف "${project.title_ar || project.title_en}" نهائيًا؟`
     );
 
     if (!confirmed) return;
@@ -130,7 +130,7 @@ export function AdminProjectDetailPage() {
 
     if (deleteError) {
       console.error('DELETE PROJECT ERROR:', deleteError);
-      setError(deleteError.message || 'Failed to delete project.');
+      setError(deleteError.message || 'فشل حذف المشروع.');
       setDeleting(false);
       return;
     }
@@ -140,9 +140,9 @@ export function AdminProjectDetailPage() {
 
   if (loading) {
     return (
-      <AdminLayout title="Project Details">
+      <AdminLayout title="تفاصيل المشروع">
         <div className="min-h-[420px] flex items-center justify-center text-gray-500">
-          Loading project...
+          جاري تحميل المشروع...
         </div>
       </AdminLayout>
     );
@@ -150,10 +150,10 @@ export function AdminProjectDetailPage() {
 
   if (error || !project) {
     return (
-      <AdminLayout title="Project Details">
+      <AdminLayout title="تفاصيل المشروع">
         <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
           <p className="text-red-500">
-            {error || 'Project not found.'}
+            {error || 'المشروع غير موجود.'}
           </p>
 
           <button
@@ -161,8 +161,8 @@ export function AdminProjectDetailPage() {
             onClick={() => navigate('/admin/projects')}
             className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0C4A2E] text-white"
           >
-            <ArrowLeft size={17} />
-            Back to Projects
+            <ArrowLeft size={17} className="rtl:rotate-180" />
+            العودة إلى المشاريع
           </button>
         </div>
       </AdminLayout>
@@ -179,15 +179,15 @@ export function AdminProjectDetailPage() {
       : 0;
 
   return (
-    <AdminLayout title="Project Details">
+    <AdminLayout title="تفاصيل المشروع">
       <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => navigate('/admin/projects')}
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-[#0C4A2E]"
         >
-          <ArrowLeft size={17} />
-          Back to Projects
+          <ArrowLeft size={17} className="rtl:rotate-180" />
+          العودة إلى المشاريع
         </button>
 
         <div className="flex items-center gap-2">
@@ -199,7 +199,7 @@ export function AdminProjectDetailPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-blue-100 text-blue-600 hover:bg-blue-50"
           >
             <Pencil size={17} />
-            Edit
+            تعديل
           </button>
 
           <button
@@ -209,7 +209,7 @@ export function AdminProjectDetailPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-red-100 text-red-500 hover:bg-red-50 disabled:opacity-50"
           >
             <Trash2 size={17} />
-            {deleting ? 'Deleting...' : 'Delete'}
+            {deleting ? 'جاري الحذف...' : 'حذف'}
           </button>
         </div>
       </div>
@@ -226,7 +226,7 @@ export function AdminProjectDetailPage() {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-gray-400">
-                  No cover image
+                  لا يوجد صورة غلاف
                 </div>
               )}
             </div>
@@ -234,7 +234,7 @@ export function AdminProjectDetailPage() {
             <div className="p-6">
               <div className="flex flex-wrap items-center gap-2 mb-4">
                 <span className="px-3 py-1.5 rounded-full bg-[#0C4A2E]/10 text-[#0C4A2E] text-xs font-semibold">
-                  {categoryLabels[project.category || ''] || project.category || 'No Category'}
+                  {categoryLabels[project.category || ''] || project.category || 'بدون تصنيف'}
                 </span>
 
                 <span className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold">
@@ -243,7 +243,7 @@ export function AdminProjectDetailPage() {
 
                 {project.featured && (
                   <span className="px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">
-                    Featured
+                    مميّز
                   </span>
                 )}
               </div>
@@ -269,13 +269,13 @@ export function AdminProjectDetailPage() {
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h3 className="font-semibold text-gray-800 mb-4">
-              Full Description
+              الوصف الكامل
             </h3>
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <span className="text-xs font-medium text-gray-400">
-                  English
+                  الإنجليزية
                 </span>
                 <p className="mt-2 text-sm text-gray-600 leading-7 whitespace-pre-line">
                   {project.description_en || '—'}
@@ -295,19 +295,19 @@ export function AdminProjectDetailPage() {
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h3 className="font-semibold text-gray-800 mb-5">
-              Project Information
+              معلومات المشروع
             </h3>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <InfoItem
                 icon={<MapPin size={18} />}
-                label="Location"
+                label="الموقع"
                 value={project.location_en || project.location_ar || '—'}
               />
 
               <InfoItem
                 icon={<Users size={18} />}
-                label="Expected Beneficiaries"
+                label="المستفيدون المتوقعون"
                 value={
                   project.expected_beneficiaries
                     ? project.expected_beneficiaries.toLocaleString('en-US')
@@ -317,13 +317,13 @@ export function AdminProjectDetailPage() {
 
               <InfoItem
                 icon={<CalendarDays size={18} />}
-                label="Start Date"
+                label="تاريخ البدء"
                 value={date(project.start_date)}
               />
 
               <InfoItem
                 icon={<CalendarDays size={18} />}
-                label="Target Date"
+                label="التاريخ المستهدف"
                 value={date(project.target_date)}
               />
             </div>
@@ -338,14 +338,14 @@ export function AdminProjectDetailPage() {
                 className="text-[#0C4A2E]"
               />
               <h3 className="font-semibold text-gray-800">
-                Funding
+                التمويل
               </h3>
             </div>
 
             <div className="space-y-5">
               <div>
                 <span className="text-xs text-gray-400">
-                  Raised
+                  المجموع
                 </span>
                 <strong className="block text-2xl text-[#0C4A2E] mt-1">
                   {money(raised, currency)}
@@ -354,7 +354,7 @@ export function AdminProjectDetailPage() {
 
               <div>
                 <span className="text-xs text-gray-400">
-                  Goal
+                  الهدف
                 </span>
                 <strong className="block text-lg text-gray-700 mt-1">
                   {money(goal, currency)}
@@ -383,13 +383,13 @@ export function AdminProjectDetailPage() {
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h3 className="font-semibold text-gray-800 mb-4">
-              Donation Settings
+              إعدادات التبرع
             </h3>
 
             <div className="space-y-3 text-sm">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-gray-500">
-                  Donations
+                  التبرعات
                 </span>
                 <span
                   className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
@@ -398,7 +398,7 @@ export function AdminProjectDetailPage() {
                       : 'bg-gray-100 text-gray-500'
                   }`}
                 >
-                  {project.donation_enabled ? 'Enabled' : 'Disabled'}
+                  {project.donation_enabled ? 'مفعّل' : 'معطّل'}
                 </span>
               </div>
 
@@ -417,13 +417,13 @@ export function AdminProjectDetailPage() {
 
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h3 className="font-semibold text-gray-800 mb-4">
-              Display
+              العرض
             </h3>
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between gap-4">
                 <span className="text-gray-500">
-                  Display Order
+                  ترتيب العرض
                 </span>
                 <strong>
                   {project.display_order ?? '—'}
@@ -432,10 +432,10 @@ export function AdminProjectDetailPage() {
 
               <div className="flex justify-between gap-4">
                 <span className="text-gray-500">
-                  Featured
+                  مميّز
                 </span>
                 <strong>
-                  {project.featured ? 'Yes' : 'No'}
+                  {project.featured ? 'نعم' : 'لا'}
                 </strong>
               </div>
             </div>

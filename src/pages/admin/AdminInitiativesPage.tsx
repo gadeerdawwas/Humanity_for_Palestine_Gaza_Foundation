@@ -200,7 +200,7 @@ export function AdminInitiativesPage() {
 
     if (loadError) {
       console.error('LOAD INITIATIVES ERROR:', loadError);
-      setError(loadError.message || 'Failed to load initiatives.');
+      setError(loadError.message || 'فشل تحميل المبادرات.');
       setInitiatives([]);
     } else {
       setInitiatives((data as Initiative[]) || []);
@@ -315,14 +315,14 @@ export function AdminInitiativesPage() {
 
     if (!allowedTypes.includes(selectedFile.type)) {
       setError(
-        'Please upload a JPG, PNG, or WEBP image.'
+        'يرجى رفع صورة بصيغة JPG أو PNG أو WEBP.'
       );
       event.target.value = '';
       return;
     }
 
     if (selectedFile.size > 5 * 1024 * 1024) {
-      setError('Image size must be less than 5 MB.');
+      setError('يجب أن يكون حجم الصورة أقل من 5 ميجابايت.');
       event.target.value = '';
       return;
     }
@@ -362,7 +362,7 @@ export function AdminInitiativesPage() {
 
     if (!data.publicUrl) {
       throw new Error(
-        'Could not create a public URL for the initiative image.'
+        'تعذّر إنشاء رابط لصورة المبادرة.'
       );
     }
 
@@ -457,7 +457,7 @@ export function AdminInitiativesPage() {
         }
 
         setSuccess(
-          'Initiative updated successfully.'
+          'تم تحديث المبادرة بنجاح.'
         );
       } else {
         const { error: insertError } =
@@ -468,7 +468,7 @@ export function AdminInitiativesPage() {
         if (insertError) throw insertError;
 
         setSuccess(
-          'Initiative added successfully.'
+          'تمت إضافة المبادرة بنجاح.'
         );
       }
 
@@ -489,7 +489,7 @@ export function AdminInitiativesPage() {
 
       setError(
         saveError?.message ||
-          'Failed to save initiative.'
+          'فشل حفظ المبادرة.'
       );
     } finally {
       setSaving(false);
@@ -500,7 +500,7 @@ export function AdminInitiativesPage() {
     initiative: Initiative
   ) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${initiative.title_en}"?`
+      `هل أنت متأكد من حذف "${initiative.title_ar || initiative.title_en}"؟`
     );
 
     if (!confirmed) return;
@@ -529,7 +529,7 @@ export function AdminInitiativesPage() {
       );
 
       setSuccess(
-        'Initiative deleted successfully.'
+        'تم حذف المبادرة بنجاح.'
       );
     } catch (deleteError: any) {
       console.error(
@@ -539,7 +539,7 @@ export function AdminInitiativesPage() {
 
       setError(
         deleteError?.message ||
-          'Failed to delete initiative.'
+          'فشل حذف المبادرة.'
       );
     } finally {
       setDeletingId(null);
@@ -624,7 +624,7 @@ export function AdminInitiativesPage() {
     );
 
     if (invalid) {
-      setError('Each image must be JPG, PNG or WEBP and smaller than 5 MB.');
+      setError('يجب أن تكون كل صورة بصيغة JPG أو PNG أو WEBP وأقل من 5 ميجابايت.');
       return;
     }
 
@@ -673,7 +673,7 @@ export function AdminInitiativesPage() {
       }
 
       await loadInitiativeMedia(mediaInitiative.id);
-      setSuccess('Initiative images uploaded successfully.');
+      setSuccess('تم رفع صور المبادرة بنجاح.');
       window.setTimeout(() => setSuccess(''), 3000);
     } catch (uploadError: any) {
       console.error('UPLOAD INITIATIVE GALLERY ERROR:', uploadError);
@@ -686,7 +686,7 @@ export function AdminInitiativesPage() {
 
       setError(
         uploadError?.message ||
-          'Failed to upload initiative images.'
+          'فشل رفع صور المبادرة.'
       );
     } finally {
       setMediaSaving(false);
@@ -698,7 +698,7 @@ export function AdminInitiativesPage() {
   ) => {
     if (!mediaInitiative || mediaSaving) return;
 
-    const confirmed = window.confirm('Delete this initiative image?');
+    const confirmed = window.confirm('حذف صورة المبادرة هذه؟');
     if (!confirmed) return;
 
     setMediaSaving(true);
@@ -721,7 +721,7 @@ export function AdminInitiativesPage() {
       console.error('DELETE INITIATIVE GALLERY IMAGE ERROR:', deleteError);
       setError(
         deleteError?.message ||
-          'Failed to delete initiative image.'
+          'فشل حذف صورة المبادرة.'
       );
     } finally {
       setMediaSaving(false);
@@ -772,7 +772,7 @@ export function AdminInitiativesPage() {
     if (!mediaInitiative || mediaSaving) return;
 
     if (!videoForm.video_url.trim()) {
-      setError('Video URL is required.');
+      setError('رابط الفيديو مطلوب.');
       return;
     }
 
@@ -802,13 +802,13 @@ export function AdminInitiativesPage() {
 
       setVideoForm(emptyVideoForm);
       await loadInitiativeMedia(mediaInitiative.id);
-      setSuccess('Initiative video added successfully.');
+      setSuccess('تمت إضافة فيديو المبادرة بنجاح.');
       window.setTimeout(() => setSuccess(''), 3000);
     } catch (insertError: any) {
       console.error('ADD INITIATIVE VIDEO ERROR:', insertError);
       setError(
         insertError?.message ||
-          'Failed to add initiative video.'
+          'فشل إضافة فيديو المبادرة.'
       );
     } finally {
       setMediaSaving(false);
@@ -820,7 +820,7 @@ export function AdminInitiativesPage() {
   ) => {
     if (mediaSaving) return;
 
-    const confirmed = window.confirm('Delete this initiative video?');
+    const confirmed = window.confirm('حذف فيديو المبادرة هذا؟');
     if (!confirmed) return;
 
     setMediaSaving(true);
@@ -841,7 +841,7 @@ export function AdminInitiativesPage() {
       console.error('DELETE INITIATIVE VIDEO ERROR:', deleteError);
       setError(
         deleteError?.message ||
-          'Failed to delete initiative video.'
+          'فشل حذف فيديو المبادرة.'
       );
     } finally {
       setMediaSaving(false);
@@ -872,23 +872,23 @@ export function AdminInitiativesPage() {
   }, [initiatives, search]);
 
   const formatDate = (value: string | null) => {
-    if (!value) return 'No date';
+    if (!value) return 'بدون تاريخ';
 
-    return new Intl.DateTimeFormat('en', {
+    return new Intl.DateTimeFormat('ar-u-nu-latn', {
       dateStyle: 'medium',
     }).format(new Date(value));
   };
 
   return (
-    <AdminLayout title="Initiatives">
+    <AdminLayout title="المبادرات">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Manage Initiatives
+            إدارة المبادرات
           </h2>
 
           <p className="text-sm text-gray-500 mt-1">
-            Manage ongoing and completed humanitarian initiatives.
+            إدارة المبادرات الإنسانية الجارية والمكتملة.
           </p>
         </div>
 
@@ -898,7 +898,7 @@ export function AdminInitiativesPage() {
           className="flex items-center justify-center gap-2 bg-[#0C4A2E] text-white px-5 py-3 rounded-xl hover:bg-[#083A24] transition"
         >
           <Plus size={18} />
-          Add Initiative
+          إضافة مبادرة
         </button>
       </div>
 
@@ -919,7 +919,7 @@ export function AdminInitiativesPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
 
             <input
@@ -928,15 +928,15 @@ export function AdminInitiativesPage() {
               onChange={(event) =>
                 setSearch(event.target.value)
               }
-              placeholder="Search initiatives..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في المبادرات..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading initiatives...
+            جاري تحميل المبادرات...
           </div>
         ) : filteredInitiatives.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -948,11 +948,11 @@ export function AdminInitiativesPage() {
             </div>
 
             <h3 className="font-semibold text-gray-800 mt-4">
-              No initiatives found
+              لا يوجد مبادرات
             </h3>
 
             <p className="text-sm text-gray-500 mt-1">
-              Add your first initiative to start documenting your work.
+              أضف أول مبادرة لتبدأ بتوثيق عملك.
             </p>
           </div>
         ) : (
@@ -974,14 +974,14 @@ export function AdminInitiativesPage() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        No image
+                        لا يوجد صورة
                       </div>
                     )}
 
                     {initiative.featured && (
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-[#0C4A2E] text-white text-xs px-3 py-1 rounded-full">
+                      <span className="absolute top-3 start-3 inline-flex items-center gap-1 bg-[#0C4A2E] text-white text-xs px-3 py-1 rounded-full">
                         <Star size={12} />
-                        Featured
+                        مميّز
                       </span>
                     )}
                   </div>
@@ -1009,7 +1009,11 @@ export function AdminInitiativesPage() {
                             : 'bg-gray-100 text-gray-600'
                         }`}
                       >
-                        {initiative.status}
+                        {initiative.status === 'ongoing'
+                          ? 'جارية'
+                          : initiative.status === 'completed'
+                            ? 'مكتملة'
+                            : initiative.status}
                       </span>
                     </div>
 
@@ -1033,7 +1037,7 @@ export function AdminInitiativesPage() {
                       <div className="col-span-2 flex items-center gap-2 text-xs text-gray-500">
                         <MapPin size={15} />
                         {initiative.location_en ||
-                          'No location'}
+                          'بدون موقع'}
                       </div>
                     </div>
 
@@ -1052,7 +1056,7 @@ export function AdminInitiativesPage() {
                             openMediaModal(initiative)
                           }
                           className="p-2 rounded-lg text-[#0C4A2E] hover:bg-green-50"
-                          title="Manage photos & videos"
+                          title="إدارة الصور والفيديوهات"
                         >
                           <ImagePlus size={17} />
                         </button>
@@ -1065,7 +1069,7 @@ export function AdminInitiativesPage() {
                             )
                           }
                           className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
-                          title="Edit initiative"
+                          title="تعديل المبادرة"
                         >
                           <Pencil size={17} />
                         </button>
@@ -1082,7 +1086,7 @@ export function AdminInitiativesPage() {
                             initiative.id
                           }
                           className="p-2 rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-40"
-                          title="Delete initiative"
+                          title="حذف المبادرة"
                         >
                           <Trash2 size={17} />
                         </button>
@@ -1103,12 +1107,12 @@ export function AdminInitiativesPage() {
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
                   {editingInitiative
-                    ? 'Edit Initiative'
-                    : 'Add Initiative'}
+                    ? 'تعديل المبادرة'
+                    : 'إضافة مبادرة'}
                 </h3>
 
                 <p className="text-sm text-gray-500 mt-1">
-                  Add bilingual initiative details and implementation information.
+                  أضف تفاصيل المبادرة بالعربية والإنجليزية ومعلومات التنفيذ.
                 </p>
               </div>
 
@@ -1129,7 +1133,7 @@ export function AdminInitiativesPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Title
+                    العنوان بالإنجليزية
                   </label>
 
                   <input
@@ -1143,7 +1147,7 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Title
+                    العنوان بالعربية
                   </label>
 
                   <input
@@ -1160,7 +1164,7 @@ export function AdminInitiativesPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Description
+                    الوصف بالإنجليزية
                   </label>
 
                   <textarea
@@ -1177,7 +1181,7 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Description
+                    الوصف بالعربية
                   </label>
 
                   <textarea
@@ -1197,7 +1201,7 @@ export function AdminInitiativesPage() {
               <div className="grid md:grid-cols-4 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Category
+                    التصنيف
                   </label>
 
                   <select
@@ -1207,23 +1211,23 @@ export function AdminInitiativesPage() {
                     className="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-[#0C4A2E]"
                   >
                     <option value="relief">
-                      Relief
+                      إغاثة
                     </option>
                     <option value="education">
-                      Education
+                      تعليم
                     </option>
                     <option value="health">
-                      Health
+                      صحة
                     </option>
                     <option value="women_child">
-                      Women & Child
+                      المرأة والطفل
                     </option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Status
+                    الحالة
                   </label>
 
                   <select
@@ -1233,17 +1237,17 @@ export function AdminInitiativesPage() {
                     className="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-[#0C4A2E]"
                   >
                     <option value="ongoing">
-                      Ongoing
+                      جارية
                     </option>
                     <option value="completed">
-                      Completed
+                      مكتملة
                     </option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Beneficiaries
+                    المستفيدون
                   </label>
 
                   <input
@@ -1260,7 +1264,7 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Display Order
+                    ترتيب العرض
                   </label>
 
                   <input
@@ -1279,7 +1283,7 @@ export function AdminInitiativesPage() {
               <div className="grid md:grid-cols-3 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Implementation Date
+                    تاريخ التنفيذ
                   </label>
 
                   <input
@@ -1295,7 +1299,7 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Location
+                    الموقع بالإنجليزية
                   </label>
 
                   <input
@@ -1308,7 +1312,7 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Location
+                    الموقع بالعربية
                   </label>
 
                   <input
@@ -1332,25 +1336,25 @@ export function AdminInitiativesPage() {
 
                 <div>
                   <p className="text-sm font-medium text-gray-700">
-                    Featured Initiative
+                    مبادرة مميّزة
                   </p>
 
                   <p className="text-xs text-gray-400">
-                    Highlight this initiative on the website.
+                    تمييز هذه المبادرة على الموقع.
                   </p>
                 </div>
               </label>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Cover Image
+                  صورة الغلاف
                 </label>
 
                 <label className="border-2 border-dashed border-gray-200 rounded-2xl min-h-52 flex items-center justify-center cursor-pointer hover:border-[#0C4A2E] transition overflow-hidden bg-gray-50/40">
                   {imagePreview ? (
                     <img
                       src={imagePreview}
-                      alt="Initiative preview"
+                      alt="معاينة المبادرة"
                       className="w-full max-h-80 object-cover"
                     />
                   ) : (
@@ -1361,11 +1365,11 @@ export function AdminInitiativesPage() {
                       />
 
                       <p className="font-medium text-gray-700 mt-3">
-                        Upload initiative cover
+                        رفع غلاف المبادرة
                       </p>
 
                       <p className="text-xs text-gray-400 mt-1">
-                        JPG, PNG or WEBP · Maximum 5 MB
+                        JPG أو PNG أو WEBP · بحد أقصى 5 ميجابايت
                       </p>
                     </div>
                   )}
@@ -1384,7 +1388,7 @@ export function AdminInitiativesPage() {
                   !image &&
                   editingInitiative.cover_image_url && (
                     <p className="text-xs text-gray-400 mt-2">
-                      The current image will stay unchanged unless you select a new one.
+                      ستبقى الصورة الحالية كما هي ما لم تختر صورة جديدة.
                     </p>
                   )}
               </div>
@@ -1402,7 +1406,7 @@ export function AdminInitiativesPage() {
                   disabled={saving}
                   className="px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -1411,10 +1415,10 @@ export function AdminInitiativesPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editingInitiative
-                      ? 'Update Initiative'
-                      : 'Save Initiative'}
+                      ? 'تحديث المبادرة'
+                      : 'حفظ المبادرة'}
                 </button>
               </div>
             </form>
@@ -1428,7 +1432,7 @@ export function AdminInitiativesPage() {
             <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  Initiative Media
+                  صور وفيديوهات المبادرة
                 </h3>
                 <p className="text-sm text-gray-500 mt-1">
                   {mediaInitiative.title_en}
@@ -1490,7 +1494,7 @@ export function AdminInitiativesPage() {
 
               {mediaLoading ? (
                 <div className="py-16 text-center text-gray-500">
-                  Loading media...
+                  جاري تحميل الصور والفيديوهات...
                 </div>
               ) : mediaTab === 'images' ? (
                 <div>
@@ -1501,10 +1505,10 @@ export function AdminInitiativesPage() {
                         className="mx-auto text-[#0C4A2E]"
                       />
                       <p className="font-medium text-gray-700 mt-3">
-                        Upload initiative photos
+                        رفع صور المبادرة
                       </p>
                       <p className="text-xs text-gray-400 mt-1">
-                        You can select multiple JPG, PNG or WEBP images · Max 5 MB each
+                        يمكنك اختيار عدة صور JPG أو PNG أو WEBP · بحد أقصى 5 ميجابايت لكل صورة
                       </p>
                     </div>
 
@@ -1520,7 +1524,7 @@ export function AdminInitiativesPage() {
 
                   {mediaImages.length === 0 ? (
                     <div className="py-12 text-center text-gray-400">
-                      No additional initiative photos yet.
+                      لا توجد بعد صور إضافية للمبادرة.
                     </div>
                   ) : (
                     <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
@@ -1532,7 +1536,7 @@ export function AdminInitiativesPage() {
                           <div className="aspect-[4/3] bg-gray-100">
                             <img
                               src={imageItem.image_url}
-                              alt="Initiative"
+                              alt="المبادرة"
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -1547,7 +1551,7 @@ export function AdminInitiativesPage() {
                                   event.target.value
                                 )
                               }
-                              placeholder="English caption"
+                              placeholder="الوصف بالإنجليزية"
                               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#0C4A2E]"
                             />
 
@@ -1574,7 +1578,7 @@ export function AdminInitiativesPage() {
                               className="w-full flex items-center justify-center gap-2 text-sm text-red-500 border border-red-100 rounded-lg px-3 py-2 hover:bg-red-50 disabled:opacity-40"
                             >
                               <Trash2 size={15} />
-                              Delete Photo
+                              حذف الصورة
                             </button>
                           </div>
                         </article>
@@ -1588,14 +1592,14 @@ export function AdminInitiativesPage() {
                     <div className="flex items-center gap-2 mb-5">
                       <Link2 size={18} className="text-[#0C4A2E]" />
                       <h4 className="font-semibold text-gray-800">
-                        Add Video
+                        إضافة فيديو
                       </h4>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Video Type
+                          نوع الفيديو
                         </label>
                         <select
                           name="video_type"
@@ -1605,13 +1609,13 @@ export function AdminInitiativesPage() {
                         >
                           <option value="youtube">YouTube</option>
                           <option value="vimeo">Vimeo</option>
-                          <option value="direct">Direct Video URL</option>
+                          <option value="direct">رابط فيديو مباشر</option>
                         </select>
                       </div>
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Video URL
+                          رابط الفيديو
                         </label>
                         <input
                           type="url"
@@ -1626,7 +1630,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          English Title
+                          العنوان بالإنجليزية
                         </label>
                         <input
                           name="title_en"
@@ -1638,7 +1642,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Arabic Title
+                          العنوان بالعربية
                         </label>
                         <input
                           name="title_ar"
@@ -1651,7 +1655,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          English Description
+                          الوصف بالإنجليزية
                         </label>
                         <textarea
                           name="description_en"
@@ -1664,7 +1668,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Arabic Description
+                          الوصف بالعربية
                         </label>
                         <textarea
                           name="description_ar"
@@ -1678,7 +1682,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Thumbnail URL (optional)
+                          رابط الصورة المصغّرة (اختياري)
                         </label>
                         <input
                           type="url"
@@ -1693,7 +1697,7 @@ export function AdminInitiativesPage() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Display Order
+                          ترتيب العرض
                         </label>
                         <input
                           type="number"
@@ -1714,14 +1718,14 @@ export function AdminInitiativesPage() {
                         className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                       >
                         <Plus size={17} />
-                        {mediaSaving ? 'Saving...' : 'Add Video'}
+                        {mediaSaving ? 'جاري الحفظ...' : 'إضافة فيديو'}
                       </button>
                     </div>
                   </div>
 
                   {mediaVideos.length === 0 ? (
                     <div className="py-10 text-center text-gray-400">
-                      No initiative videos yet.
+                      لا توجد بعد فيديوهات للمبادرة.
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -1741,7 +1745,7 @@ export function AdminInitiativesPage() {
                             <p className="font-medium text-gray-800 mt-2">
                               {videoItem.title_en ||
                                 videoItem.title_ar ||
-                                'Untitled video'}
+                                'فيديو بدون عنوان'}
                             </p>
 
                             <p className="text-xs text-gray-400 mt-1 truncate max-w-2xl">
@@ -1758,7 +1762,7 @@ export function AdminInitiativesPage() {
                             className="flex items-center justify-center gap-2 text-sm text-red-500 border border-red-100 rounded-lg px-4 py-2 hover:bg-red-50 disabled:opacity-40"
                           >
                             <Trash2 size={15} />
-                            Delete
+                            حذف
                           </button>
                         </div>
                       ))}

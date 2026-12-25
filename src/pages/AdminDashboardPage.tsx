@@ -103,54 +103,54 @@ export function AdminDashboardPage() {
 
   const cards = [
     {
-      title: 'Projects',
+      title: 'المشاريع',
       description:
-        'Future and funded projects',
+        'المشاريع المستقبلية والممولة',
       value: stats.projects,
       icon: FolderKanban,
       path: '/admin/projects',
       tone: 'green',
     },
     {
-      title: 'Initiatives',
+      title: 'المبادرات',
       description:
-        'Humanitarian work on the ground',
+        'العمل الإنساني على الأرض',
       value: stats.initiatives,
       icon: HandHeart,
       path: '/admin/initiatives',
       tone: 'gold',
     },
     {
-      title: 'Gallery',
+      title: 'المعرض',
       description:
-        'Published field images',
+        'صور ميدانية منشورة',
       value: stats.images,
       icon: Images,
       path: '/admin/gallery',
       tone: 'blue',
     },
     {
-      title: 'Partners',
+      title: 'الشركاء',
       description:
-        'Organizations and supporters',
+        'المؤسسات والداعمون',
       value: stats.partners,
       icon: Handshake,
       path: '/admin/partners',
       tone: 'purple',
     },
     {
-      title: 'Messages',
+      title: 'الرسائل',
       description:
-        'Visitor contact messages',
+        'رسائل الزوار',
       value: stats.messages,
       icon: Mail,
       path: '/admin/messages',
       tone: 'red',
     },
     {
-      title: 'Subscribers',
+      title: 'المشتركون',
       description:
-        'Newsletter subscribers',
+        'مشتركو النشرة البريدية',
       value: stats.subscribers,
       icon: Users,
       path: '/admin/subscribers',
@@ -211,44 +211,44 @@ export function AdminDashboardPage() {
 
   const quickActions = [
     {
-      title: 'Manage Projects',
+      title: 'إدارة المشاريع',
       description:
-        'Add, edit and organize future projects and funding details.',
+        'أضف وعدّل ونظّم المشاريع المستقبلية وتفاصيل التمويل.',
       icon: FolderKanban,
       path: '/admin/projects',
     },
     {
-      title: 'Manage Initiatives',
+      title: 'إدارة المبادرات',
       description:
-        'Manage completed and ongoing humanitarian initiatives.',
+        'إدارة المبادرات الإنسانية المكتملة والجارية.',
       icon: HandHeart,
       path: '/admin/initiatives',
     },
     {
-      title: 'Manage Gallery',
+      title: 'إدارة المعرض',
       description:
-        'Upload, reorder and manage images from the field.',
+        'ارفع ورتّب وأدِر الصور الميدانية.',
       icon: Images,
       path: '/admin/gallery',
     },
     {
-      title: 'Manage Partners',
+      title: 'إدارة الشركاء',
       description:
-        'Add partner organizations, supporters and logos.',
+        'أضف المؤسسات الشريكة والداعمين وشعاراتهم.',
       icon: Handshake,
       path: '/admin/partners',
     },
     {
-      title: 'Impact Statistics',
+      title: 'إحصائيات الأثر',
       description:
-        'Update the numbers displayed in the impact section.',
+        'حدّث الأرقام المعروضة في قسم الأثر.',
       icon: BarChart3,
       path: '/admin/impact',
     },
     {
-      title: 'Website Settings',
+      title: 'إعدادات الموقع',
       description:
-        'Update branding, contact information and website content.',
+        'حدّث الهوية وبيانات التواصل ومحتوى الموقع.',
       icon: Settings,
       path: '/admin/settings',
     },
@@ -260,7 +260,7 @@ export function AdminDashboardPage() {
     stats.images;
 
   return (
-    <AdminLayout title="Dashboard">
+    <AdminLayout title="الرئيسية">
 
       {/* HERO */}
       <section
@@ -319,7 +319,7 @@ export function AdminDashboardPage() {
                 mb-3
               "
             >
-              Humanity for Palestine – Gaza
+              الإنسانية من أجل فلسطين – غزة
             </span>
 
             <h2
@@ -330,7 +330,7 @@ export function AdminDashboardPage() {
                 leading-tight
               "
             >
-              Welcome back
+              مرحبًا بعودتك
             </h2>
 
             <p
@@ -343,8 +343,7 @@ export function AdminDashboardPage() {
                 leading-7
               "
             >
-              Manage your humanitarian website, update field activities,
-              and keep your public information accurate and up to date.
+              أدِر موقعك الإنساني، وحدّث الأنشطة الميدانية، وحافظ على دقة معلوماتك العامة وتحديثها.
             </p>
           </div>
 
@@ -368,7 +367,7 @@ export function AdminDashboardPage() {
               "
             >
               <span className="text-xs text-white/55">
-                Content Items
+                عناصر المحتوى
               </span>
 
               <strong className="block mt-1 text-2xl">
@@ -389,7 +388,7 @@ export function AdminDashboardPage() {
               "
             >
               <span className="text-xs text-[#EBD69E]">
-                Partners
+                الشركاء
               </span>
 
               <strong className="block mt-1 text-2xl text-white">
@@ -407,11 +406,11 @@ export function AdminDashboardPage() {
         <div className="flex items-end justify-between gap-4 mb-4">
           <div>
             <h3 className="text-lg font-bold text-[#1F2925]">
-              Website Overview
+              نظرة عامة على الموقع
             </h3>
 
             <p className="text-sm text-gray-500 mt-1">
-              Quick view of the main website content.
+              نظرة سريعة على محتوى الموقع الرئيسي.
             </p>
           </div>
         </div>
@@ -486,6 +485,8 @@ export function AdminDashboardPage() {
                       text-gray-300
                       group-hover:text-[#0C4A2E]
                       group-hover:translate-x-1
+                      rtl:rotate-180
+                      rtl:group-hover:-translate-x-1
                       transition
                     "
                   />
@@ -518,11 +519,11 @@ export function AdminDashboardPage() {
       <section className="mt-8">
         <div className="mb-4">
           <h3 className="text-lg font-bold text-[#1F2925]">
-            Quick Management
+            إدارة سريعة
           </h3>
 
           <p className="text-sm text-gray-500 mt-1">
-            Jump directly to the areas you update most often.
+            انتقل مباشرة إلى الأقسام التي تحدّثها كثيرًا.
           </p>
         </div>
 
@@ -570,7 +571,7 @@ export function AdminDashboardPage() {
                   <span
                     className="
                       absolute
-                      left-0
+                      start-0
                       top-0
                       bottom-0
                       w-[3px]
@@ -614,6 +615,8 @@ export function AdminDashboardPage() {
                             text-gray-300
                             group-hover:text-[#0C4A2E]
                             group-hover:translate-x-1
+                      rtl:rotate-180
+                      rtl:group-hover:-translate-x-1
                             transition
                           "
                         />

@@ -177,7 +177,7 @@ export function AdminProjectsPage() {
 
     if (loadError) {
       console.error('LOAD PROJECTS ERROR:', loadError);
-      setError(loadError.message || 'Failed to load projects.');
+      setError(loadError.message || 'فشل تحميل المشاريع.');
       setProjects([]);
     } else {
       setProjects((data as Project[]) || []);
@@ -297,13 +297,13 @@ export function AdminProjectsPage() {
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
     if (!allowedTypes.includes(selectedFile.type)) {
-      setError('Please upload a JPG, PNG, or WEBP image.');
+      setError('يرجى رفع صورة بصيغة JPG أو PNG أو WEBP.');
       event.target.value = '';
       return;
     }
 
     if (selectedFile.size > 5 * 1024 * 1024) {
-      setError('Image size must be less than 5 MB.');
+      setError('يجب أن يكون حجم الصورة أقل من 5 ميجابايت.');
       event.target.value = '';
       return;
     }
@@ -337,7 +337,7 @@ export function AdminProjectsPage() {
       .getPublicUrl(filePath);
 
     if (!data.publicUrl) {
-      throw new Error('Could not create a public URL for the project image.');
+      throw new Error('تعذّر إنشاء رابط لصورة المشروع.');
     }
 
     return {
@@ -419,7 +419,7 @@ export function AdminProjectsPage() {
           await deleteStorageImage(oldImageUrl);
         }
 
-        setSuccess('Project updated successfully.');
+        setSuccess('تم تحديث المشروع بنجاح.');
       } else {
         const { error: insertError } = await supabase
           .from('projects')
@@ -427,7 +427,7 @@ export function AdminProjectsPage() {
 
         if (insertError) throw insertError;
 
-        setSuccess('Project added successfully.');
+        setSuccess('تمت إضافة المشروع بنجاح.');
       }
 
       await loadProjects();
@@ -444,7 +444,7 @@ export function AdminProjectsPage() {
 
       setError(
         saveError?.message ||
-          'Failed to save project. Please try again.'
+          'فشل حفظ المشروع. حاول مرة أخرى.'
       );
     } finally {
       setSaving(false);
@@ -453,7 +453,7 @@ export function AdminProjectsPage() {
 
   const handleDelete = async (project: Project) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${project.title_en}"?`
+      `هل أنت متأكد من حذف "${project.title_ar || project.title_en}"؟`
     );
 
     if (!confirmed) return;
@@ -476,13 +476,13 @@ export function AdminProjectsPage() {
         previous.filter((item) => item.id !== project.id)
       );
 
-      setSuccess('Project deleted successfully.');
+      setSuccess('تم حذف المشروع بنجاح.');
     } catch (deleteError: any) {
       console.error('DELETE PROJECT ERROR:', deleteError);
 
       setError(
         deleteError?.message ||
-          'Failed to delete project. Please try again.'
+          'فشل حذف المشروع. حاول مرة أخرى.'
       );
     } finally {
       setDeletingId(null);
@@ -516,14 +516,14 @@ export function AdminProjectsPage() {
   };
 
   return (
-    <AdminLayout title="Projects">
+    <AdminLayout title="المشاريع">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Future & Fundraising Projects
+            المشاريع المستقبلية وجمع التبرعات
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Manage planned projects, fundraising goals, project details and donation links.
+            إدارة المشاريع المخططة وأهداف التمويل وتفاصيلها وروابط التبرع.
           </p>
         </div>
 
@@ -533,7 +533,7 @@ export function AdminProjectsPage() {
           className="flex items-center justify-center gap-2 bg-[#0C4A2E] text-white px-5 py-3 rounded-xl hover:bg-[#083A24] transition"
         >
           <Plus size={18} />
-          Add Project
+          إضافة مشروع
         </button>
       </div>
 
@@ -554,25 +554,25 @@ export function AdminProjectsPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search projects..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في المشاريع..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading projects...
+            جاري تحميل المشاريع...
           </div>
         ) : filteredProjects.length === 0 ? (
           <div className="py-16 px-6 text-center text-gray-500">
-            No projects found.
+            لا يوجد مشاريع.
           </div>
         ) : (
           <div className="p-5 grid md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -594,19 +594,19 @@ export function AdminProjectsPage() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        No image
+                        لا يوجد صورة
                       </div>
                     )}
 
                     {project.featured && (
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-[#0C4A2E] text-white text-xs px-3 py-1 rounded-full">
+                      <span className="absolute top-3 start-3 inline-flex items-center gap-1 bg-[#0C4A2E] text-white text-xs px-3 py-1 rounded-full">
                         <Star size={12} />
-                        Featured
+                        مميّز
                       </span>
                     )}
 
-                    <span className="absolute top-3 right-3 bg-white/95 text-gray-700 text-xs px-3 py-1 rounded-full capitalize shadow-sm">
-                      {project.status.replace('_', ' ')}
+                    <span className="absolute top-3 end-3 bg-white/95 text-gray-700 text-xs px-3 py-1 rounded-full capitalize shadow-sm">
+                      {({ planned: 'مخطط', fundraising: 'جمع التبرعات', in_progress: 'قيد التنفيذ', ongoing: 'قيد التنفيذ', completed: 'مكتمل' } as Record<string, string>)[project.status] || project.status.replace('_', ' ')}
                     </span>
                   </div>
 
@@ -664,13 +664,13 @@ export function AdminProjectsPage() {
                       <div className="flex items-center gap-2">
                         <MapPin size={15} />
                         <span className="truncate">
-                          {project.location_en || 'No location'}
+                          {project.location_en || 'بدون موقع'}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 col-span-2">
                         <CalendarDays size={15} />
-                        {project.target_date || 'No target date'}
+                        {project.target_date || 'بدون تاريخ مستهدف'}
                       </div>
                     </div>
 
@@ -690,7 +690,7 @@ export function AdminProjectsPage() {
                             )
                           }
                           className="p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-                          title="View project"
+                          title="عرض المشروع"
                         >
                           <Eye size={17} />
                         </button>
@@ -699,7 +699,7 @@ export function AdminProjectsPage() {
                           type="button"
                           onClick={() => openEditModal(project)}
                           className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
-                          title="Edit project"
+                          title="تعديل المشروع"
                         >
                           <Pencil size={17} />
                         </button>
@@ -709,7 +709,7 @@ export function AdminProjectsPage() {
                           onClick={() => handleDelete(project)}
                           disabled={deletingId === project.id}
                           className="p-2 rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-40"
-                          title="Delete project"
+                          title="حذف المشروع"
                         >
                           <Trash2 size={17} />
                         </button>
@@ -729,11 +729,11 @@ export function AdminProjectsPage() {
             <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  {editingProject ? 'Edit Project' : 'Add Future Project'}
+                  {editingProject ? 'تعديل المشروع' : 'إضافة مشروع مستقبلي'}
                 </h3>
 
                 <p className="text-sm text-gray-500 mt-1">
-                  Add project details, funding information and donation options.
+                  أضف تفاصيل المشروع ومعلومات التمويل وخيارات التبرع.
                 </p>
               </div>
 
@@ -750,13 +750,13 @@ export function AdminProjectsPage() {
             <form onSubmit={handleSubmit} className="p-6 space-y-7">
               <section>
                 <h4 className="font-semibold text-gray-800 mb-4">
-                  Basic Information
+                  المعلومات الأساسية
                 </h4>
 
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      English Title
+                      العنوان بالإنجليزية
                     </label>
                     <input
                       name="title_en"
@@ -769,7 +769,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Arabic Title
+                      العنوان بالعربية
                     </label>
                     <input
                       name="title_ar"
@@ -783,7 +783,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      English Short Description
+                      الوصف المختصر بالإنجليزية
                     </label>
                     <textarea
                       name="short_description_en"
@@ -796,7 +796,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Arabic Short Description
+                      الوصف المختصر بالعربية
                     </label>
                     <textarea
                       name="short_description_ar"
@@ -810,7 +810,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      English Full Description
+                      الوصف الكامل بالإنجليزية
                     </label>
                     <textarea
                       name="description_en"
@@ -824,7 +824,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Arabic Full Description
+                      الوصف الكامل بالعربية
                     </label>
                     <textarea
                       name="description_ar"
@@ -841,7 +841,7 @@ export function AdminProjectsPage() {
                 <div className="grid md:grid-cols-4 gap-5 mt-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Category
+                      التصنيف
                     </label>
                     <select
                       name="category"
@@ -849,17 +849,17 @@ export function AdminProjectsPage() {
                       onChange={handleChange}
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-[#0C4A2E]"
                     >
-                      <option value="education">Education</option>
-                      <option value="health">Health</option>
-                      <option value="relief">Relief</option>
-                      <option value="women_child">Women & Child</option>
-                      <option value="infrastructure">Infrastructure</option>
+                      <option value="education">تعليم</option>
+                      <option value="health">صحة</option>
+                      <option value="relief">إغاثة</option>
+                      <option value="women_child">المرأة والطفل</option>
+                      <option value="infrastructure">بنية تحتية</option>
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Status
+                      الحالة
                     </label>
                     <select
                       name="status"
@@ -867,16 +867,16 @@ export function AdminProjectsPage() {
                       onChange={handleChange}
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-[#0C4A2E]"
                     >
-                      <option value="planned">Planned</option>
-                      <option value="fundraising">Fundraising</option>
-                      <option value="in_progress">In Progress</option>
-                      <option value="completed">Completed</option>
+                      <option value="planned">مخطط</option>
+                      <option value="fundraising">جمع التبرعات</option>
+                      <option value="in_progress">قيد التنفيذ</option>
+                      <option value="completed">مكتمل</option>
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Display Order
+                      ترتيب العرض
                     </label>
                     <input
                       type="number"
@@ -897,7 +897,7 @@ export function AdminProjectsPage() {
                       className="w-4 h-4"
                     />
                     <span className="text-sm font-medium text-gray-700">
-                      Featured
+                      مميّز
                     </span>
                   </label>
                 </div>
@@ -905,18 +905,18 @@ export function AdminProjectsPage() {
 
               <section className="border-t border-gray-100 pt-6">
                 <h4 className="font-semibold text-gray-800 mb-4">
-                  Funding & Donations
+                  التمويل والتبرعات
                 </h4>
 
                 <div className="grid md:grid-cols-4 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Funding Goal
+                      هدف التمويل
                     </label>
                     <div className="relative">
                       <DollarSign
                         size={17}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                        className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400"
                       />
                       <input
                         type="number"
@@ -925,14 +925,14 @@ export function AdminProjectsPage() {
                         name="funding_goal"
                         value={form.funding_goal}
                         onChange={handleChange}
-                        className="w-full border border-gray-200 rounded-xl py-3 pl-10 pr-4 outline-none focus:border-[#0C4A2E]"
+                        className="w-full border border-gray-200 rounded-xl py-3 ps-10 pe-4 outline-none focus:border-[#0C4A2E]"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Amount Raised
+                      المبلغ المجموع
                     </label>
                     <input
                       type="number"
@@ -947,7 +947,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Currency
+                      العملة
                     </label>
                     <select
                       name="currency"
@@ -964,7 +964,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Expected Beneficiaries
+                      المستفيدون المتوقعون
                     </label>
                     <input
                       type="number"
@@ -980,7 +980,7 @@ export function AdminProjectsPage() {
                 <div className="mt-5">
                   <div className="flex items-center justify-between gap-4 mb-2">
                     <label className="block text-sm font-medium text-gray-700">
-                      Project Donation URL
+                      رابط التبرع للمشروع
                     </label>
 
                     <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
@@ -990,7 +990,7 @@ export function AdminProjectsPage() {
                         checked={form.donation_enabled}
                         onChange={handleChange}
                       />
-                      Show donation button
+                      إظهار زر التبرع
                     </label>
                   </div>
 
@@ -1008,13 +1008,13 @@ export function AdminProjectsPage() {
 
               <section className="border-t border-gray-100 pt-6">
                 <h4 className="font-semibold text-gray-800 mb-4">
-                  Location & Timeline
+                  الموقع والمدة
                 </h4>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      English Location
+                      الموقع بالإنجليزية
                     </label>
                     <input
                       name="location_en"
@@ -1026,7 +1026,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Arabic Location
+                      الموقع بالعربية
                     </label>
                     <input
                       name="location_ar"
@@ -1039,7 +1039,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Start Date
+                      تاريخ البدء
                     </label>
                     <input
                       type="date"
@@ -1052,7 +1052,7 @@ export function AdminProjectsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Target Date
+                      التاريخ المستهدف
                     </label>
                     <input
                       type="date"
@@ -1067,14 +1067,14 @@ export function AdminProjectsPage() {
 
               <section className="border-t border-gray-100 pt-6">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Cover Image
+                  صورة الغلاف
                 </label>
 
                 <label className="border-2 border-dashed border-gray-200 rounded-2xl min-h-52 flex items-center justify-center cursor-pointer hover:border-[#0C4A2E] transition overflow-hidden bg-gray-50/40">
                   {imagePreview ? (
                     <img
                       src={imagePreview}
-                      alt="Project preview"
+                      alt="معاينة المشروع"
                       className="w-full max-h-80 object-cover"
                     />
                   ) : (
@@ -1085,11 +1085,11 @@ export function AdminProjectsPage() {
                       />
 
                       <p className="font-medium text-gray-700 mt-3">
-                        Upload project cover
+                        رفع غلاف المشروع
                       </p>
 
                       <p className="text-xs text-gray-400 mt-1">
-                        JPG, PNG or WEBP · Maximum 5 MB
+                        JPG أو PNG أو WEBP · بحد أقصى 5 ميجابايت
                       </p>
                     </div>
                   )}
@@ -1106,7 +1106,7 @@ export function AdminProjectsPage() {
                   !image &&
                   editingProject.cover_image_url && (
                     <p className="text-xs text-gray-400 mt-2">
-                      The current image will stay unchanged unless you select a new one.
+                      ستبقى الصورة الحالية كما هي ما لم تختر صورة جديدة.
                     </p>
                   )}
               </section>
@@ -1124,7 +1124,7 @@ export function AdminProjectsPage() {
                   disabled={saving}
                   className="px-5 py-3 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-50"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -1133,10 +1133,10 @@ export function AdminProjectsPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editingProject
-                      ? 'Update Project'
-                      : 'Save Project'}
+                      ? 'تحديث المشروع'
+                      : 'حفظ المشروع'}
                 </button>
               </div>
             </form>

@@ -34,52 +34,52 @@ interface Props {
 
 const menu = [
   {
-    name: 'Dashboard',
+    name: 'الرئيسية',
     path: '/admin',
     icon: LayoutDashboard,
   },
   {
-    name: 'Projects',
+    name: 'المشاريع',
     path: '/admin/projects',
     icon: FolderKanban,
   },
   {
-    name: 'Initiatives',
+    name: 'المبادرات',
     path: '/admin/initiatives',
     icon: HandHeart,
   },
   {
-    name: 'Gallery',
+    name: 'المعرض',
     path: '/admin/gallery',
     icon: Images,
   },
   {
-    name: 'Services',
+    name: 'الخدمات',
     path: '/admin/services',
     icon: HeartHandshake,
   },
   {
-    name: 'Messages',
+    name: 'الرسائل',
     path: '/admin/messages',
     icon: Mail,
   },
   {
-    name: 'Impact Stats',
+    name: 'إحصائيات الأثر',
     path: '/admin/impact',
     icon: BarChart3,
   },
   {
-    name: 'Partners',
+    name: 'الشركاء',
     path: '/admin/partners',
     icon: Handshake,
   },
   {
-    name: 'Subscribers',
+    name: 'المشتركون',
     path: '/admin/subscribers',
     icon: Users,
   },
   {
-    name: 'Settings',
+    name: 'الإعدادات',
     path: '/admin/settings',
     icon: Settings,
   },
@@ -127,7 +127,7 @@ export function AdminLayout({
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7F4] flex">
+    <div dir="rtl" className="min-h-screen bg-[#F6F7F4] flex">
 
       {/* Mobile Overlay */}
       {sidebarOpen && (
@@ -143,7 +143,7 @@ export function AdminLayout({
       <aside
         className={`
           fixed lg:sticky
-          top-0 left-0 z-50
+          top-0 start-0 z-50
 
           w-72 h-screen
 
@@ -159,7 +159,7 @@ export function AdminLayout({
           ${
             sidebarOpen
               ? 'translate-x-0'
-              : '-translate-x-full'
+              : '-translate-x-full rtl:translate-x-full'
           }
 
           lg:translate-x-0
@@ -184,7 +184,7 @@ export function AdminLayout({
               <div className="w-12 h-12 shrink-0 flex items-center justify-center">
                 <img
                   src={logoUrl}
-                  alt="Humanity for Palestine"
+                  alt="الإنسانية من أجل فلسطين"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -207,11 +207,11 @@ export function AdminLayout({
 
             <div className="min-w-0">
               <h2 className="font-bold text-[15px] leading-tight text-white truncate">
-                Humanity for Palestine
+                الإنسانية من أجل فلسطين
               </h2>
 
               <span className="text-[11px] text-white/55">
-                Administration
+                لوحة الإدارة
               </span>
             </div>
           </div>
@@ -222,7 +222,7 @@ export function AdminLayout({
             onClick={() =>
               setSidebarOpen(false)
             }
-            aria-label="Close sidebar"
+            aria-label="إغلاق القائمة"
           >
             <X size={22} />
           </button>
@@ -313,7 +313,7 @@ export function AdminLayout({
             <LogOut size={20} />
 
             <span>
-              Logout
+              تسجيل الخروج
             </span>
           </button>
         </div>
@@ -347,7 +347,7 @@ export function AdminLayout({
               onClick={() =>
                 setSidebarOpen(true)
               }
-              aria-label="Open sidebar"
+              aria-label="فتح القائمة"
             >
               <Menu size={25} />
             </button>
@@ -358,7 +358,7 @@ export function AdminLayout({
               </h1>
 
               <p className="text-xs text-gray-400 hidden sm:block">
-                Humanity for Palestine – Gaza
+                الإنسانية من أجل فلسطين – غزة
               </p>
             </div>
           </div>
@@ -368,7 +368,7 @@ export function AdminLayout({
             <div className="h-11 w-11 rounded-xl bg-[#F7F5EE] border border-gray-100 flex items-center justify-center overflow-hidden p-1.5">
               <img
                 src={logoUrl}
-                alt="Humanity for Palestine"
+                alt="الإنسانية من أجل فلسطين"
                 className="w-full h-full object-contain"
               />
             </div>

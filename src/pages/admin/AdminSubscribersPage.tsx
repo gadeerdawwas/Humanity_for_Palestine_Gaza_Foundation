@@ -37,7 +37,7 @@ export function AdminSubscribersPage() {
 
     if (loadError) {
       console.error('LOAD SUBSCRIBERS ERROR:', loadError);
-      setError(loadError.message || 'Failed to load subscribers.');
+      setError(loadError.message || 'فشل تحميل المشتركين.');
       setSubscribers([]);
     } else {
       setSubscribers((data as Subscriber[]) || []);
@@ -57,13 +57,13 @@ export function AdminSubscribersPage() {
       setTimeout(() => setCopiedId(null), 1500);
     } catch (copyError) {
       console.error('COPY EMAIL ERROR:', copyError);
-      setError('Could not copy the email address.');
+      setError('تعذّر نسخ البريد الإلكتروني.');
     }
   };
 
   const deleteSubscriber = async (subscriber: Subscriber) => {
     const confirmed = window.confirm(
-      `Remove "${subscriber.email}" from the newsletter?`
+      `إزالة "${subscriber.email}" من النشرة البريدية؟`
     );
 
     if (!confirmed) return;
@@ -79,12 +79,12 @@ export function AdminSubscribersPage() {
 
     if (deleteError) {
       console.error('DELETE SUBSCRIBER ERROR:', deleteError);
-      setError(deleteError.message || 'Failed to delete subscriber.');
+      setError(deleteError.message || 'فشل حذف المشترك.');
     } else {
       setSubscribers((previous) =>
         previous.filter((item) => item.id !== subscriber.id)
       );
-      setSuccess('Subscriber removed successfully.');
+      setSuccess('تم حذف المشترك بنجاح.');
     }
 
     setDeletingId(null);
@@ -101,21 +101,21 @@ export function AdminSubscribersPage() {
   }, [subscribers, search]);
 
   const formatDate = (value: string) =>
-    new Intl.DateTimeFormat('en', {
+    new Intl.DateTimeFormat('ar-u-nu-latn', {
       dateStyle: 'medium',
       timeStyle: 'short',
     }).format(new Date(value));
 
   return (
-    <AdminLayout title="Subscribers">
+    <AdminLayout title="المشتركون">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Newsletter Subscribers
+            مشتركو النشرة البريدية
           </h2>
 
           <p className="text-sm text-gray-500 mt-1">
-            View and manage people subscribed to website updates.
+            اعرض وأدِر المشتركين بتحديثات الموقع.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export function AdminSubscribersPage() {
           </div>
 
           <div>
-            <p className="text-xs text-gray-500">Total Subscribers</p>
+            <p className="text-xs text-gray-500">عدد المشتركين</p>
             <p className="text-xl font-bold text-[#073B2A]">
               {loading ? '...' : subscribers.length}
             </p>
@@ -150,22 +150,22 @@ export function AdminSubscribersPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
 
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search subscribers..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في المشتركين..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading subscribers...
+            جاري تحميل المشتركين...
           </div>
         ) : filteredSubscribers.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -174,11 +174,11 @@ export function AdminSubscribersPage() {
             </div>
 
             <h3 className="font-semibold text-gray-800 mt-4">
-              No subscribers found
+              لا يوجد مشتركين
             </h3>
 
             <p className="text-sm text-gray-500 mt-1">
-              Newsletter subscriptions from the website will appear here.
+              اشتراكات النشرة من الموقع ستظهر هنا.
             </p>
           </div>
         ) : (
@@ -187,13 +187,13 @@ export function AdminSubscribersPage() {
               <thead className="bg-gray-50 text-gray-500 text-sm">
                 <tr>
                   <th className="text-left px-6 py-4 font-medium">
-                    Subscriber
+                    المشترك
                   </th>
                   <th className="text-left px-6 py-4 font-medium">
-                    Subscription Date
+                    تاريخ الاشتراك
                   </th>
                   <th className="text-right px-6 py-4 font-medium">
-                    Actions
+                    إجراءات
                   </th>
                 </tr>
               </thead>
@@ -229,7 +229,7 @@ export function AdminSubscribersPage() {
                           type="button"
                           onClick={() => copyEmail(subscriber)}
                           className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 transition"
-                          title="Copy email"
+                          title="نسخ البريد الإلكتروني"
                         >
                           {copiedId === subscriber.id ? (
                             <Check size={18} />
@@ -243,7 +243,7 @@ export function AdminSubscribersPage() {
                           onClick={() => deleteSubscriber(subscriber)}
                           disabled={deletingId === subscriber.id}
                           className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition disabled:opacity-40"
-                          title="Delete subscriber"
+                          title="حذف المشترك"
                         >
                           <Trash2 size={18} />
                         </button>

@@ -43,7 +43,7 @@ export function AdminMessagesPage() {
 
     if (loadError) {
       console.error('LOAD MESSAGES ERROR:', loadError);
-      setError(loadError.message || 'Failed to load messages.');
+      setError(loadError.message || 'فشل تحميل الرسائل.');
       setMessages([]);
     } else {
       setMessages((data as ContactMessage[]) || []);
@@ -99,7 +99,7 @@ export function AdminMessagesPage() {
 
     if (updateError) {
       console.error('UPDATE MESSAGE ERROR:', updateError);
-      setError(updateError.message || 'Failed to update message.');
+      setError(updateError.message || 'فشل تحديث الرسالة.');
     } else {
       setMessages((previous) =>
         previous.map((item) =>
@@ -115,8 +115,8 @@ export function AdminMessagesPage() {
 
       setSuccess(
         nextStatus === 'read'
-          ? 'Message marked as read.'
-          : 'Message marked as new.'
+          ? 'تم تعليم الرسالة كمقروءة.'
+          : 'تم تعليم الرسالة كجديدة.'
       );
     }
 
@@ -125,7 +125,7 @@ export function AdminMessagesPage() {
 
   const deleteMessage = async (message: ContactMessage) => {
     const confirmed = window.confirm(
-      `Delete the message from "${message.name}"?`
+      `حذف الرسالة المرسلة من "${message.name}"؟`
     );
 
     if (!confirmed) return;
@@ -141,7 +141,7 @@ export function AdminMessagesPage() {
 
     if (deleteError) {
       console.error('DELETE MESSAGE ERROR:', deleteError);
-      setError(deleteError.message || 'Failed to delete message.');
+      setError(deleteError.message || 'فشل حذف الرسالة.');
     } else {
       setMessages((previous) =>
         previous.filter((item) => item.id !== message.id)
@@ -151,7 +151,7 @@ export function AdminMessagesPage() {
         setSelected(null);
       }
 
-      setSuccess('Message deleted successfully.');
+      setSuccess('تم حذف الرسالة بنجاح.');
     }
 
     setWorkingId(null);
@@ -180,19 +180,19 @@ export function AdminMessagesPage() {
   ).length;
 
   const formatDate = (value: string) =>
-    new Intl.DateTimeFormat('en', {
+    new Intl.DateTimeFormat('ar-u-nu-latn', {
       dateStyle: 'medium',
       timeStyle: 'short',
     }).format(new Date(value));
 
   return (
-    <AdminLayout title="Messages">
+    <AdminLayout title="الرسائل">
       <div className="mb-6">
         <h2 className="text-lg font-semibold text-gray-800">
-          Contact Messages
+          رسائل التواصل
         </h2>
         <p className="text-sm text-gray-500 mt-1">
-          Review and manage messages received through the website contact form.
+          راجع وأدِر الرسائل الواردة من نموذج التواصل في الموقع.
         </p>
       </div>
 
@@ -210,21 +210,21 @@ export function AdminMessagesPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white border border-gray-100 rounded-2xl p-5">
-          <p className="text-sm text-gray-500">All Messages</p>
+          <p className="text-sm text-gray-500">كل الرسائل</p>
           <p className="text-3xl font-bold text-[#073B2A] mt-2">
             {messages.length}
           </p>
         </div>
 
         <div className="bg-white border border-gray-100 rounded-2xl p-5">
-          <p className="text-sm text-gray-500">New Messages</p>
+          <p className="text-sm text-gray-500">رسائل جديدة</p>
           <p className="text-3xl font-bold text-[#073B2A] mt-2">
             {newCount}
           </p>
         </div>
 
         <div className="bg-white border border-gray-100 rounded-2xl p-5">
-          <p className="text-sm text-gray-500">Read Messages</p>
+          <p className="text-sm text-gray-500">رسائل مقروءة</p>
           <p className="text-3xl font-bold text-[#073B2A] mt-2">
             {messages.length - newCount}
           </p>
@@ -236,15 +236,15 @@ export function AdminMessagesPage() {
           <div className="relative w-full max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
 
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search messages..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في الرسائل..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
 
@@ -268,7 +268,7 @@ export function AdminMessagesPage() {
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading messages...
+            جاري تحميل الرسائل...
           </div>
         ) : filteredMessages.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -276,10 +276,10 @@ export function AdminMessagesPage() {
               <Mail className="text-[#0C4A2E]" size={26} />
             </div>
             <h3 className="font-semibold text-gray-800 mt-4">
-              No messages found
+              لا يوجد رسائل
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              New website messages will appear here.
+              رسائل الموقع الجديدة ستظهر هنا.
             </p>
           </div>
         ) : (
@@ -318,7 +318,7 @@ export function AdminMessagesPage() {
 
                       {isNew && (
                         <span className="text-[10px] uppercase tracking-wide bg-[#0C4A2E] text-white px-2 py-0.5 rounded-full">
-                          New
+                          جديدة
                         </span>
                       )}
                     </div>
@@ -343,7 +343,7 @@ export function AdminMessagesPage() {
                       disabled={workingId === message.id}
                       className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 disabled:opacity-40"
                       title={
-                        isNew ? 'Mark as read' : 'Mark as new'
+                        isNew ? 'تعليم كمقروءة' : 'تعليم كجديدة'
                       }
                     >
                       <Check size={18} />
@@ -354,7 +354,7 @@ export function AdminMessagesPage() {
                       onClick={() => deleteMessage(message)}
                       disabled={workingId === message.id}
                       className="p-2 rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-40"
-                      title="Delete message"
+                      title="حذف الرسالة"
                     >
                       <Trash2 size={18} />
                     </button>
@@ -372,7 +372,7 @@ export function AdminMessagesPage() {
             <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-5 flex items-start justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  Message from {selected.name}
+                  رسالة من {selected.name}
                 </h3>
                 <p className="text-xs text-gray-400 mt-1">
                   {formatDate(selected.created_at)}
@@ -391,14 +391,14 @@ export function AdminMessagesPage() {
             <div className="p-6 space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="bg-gray-50 rounded-xl p-4">
-                  <p className="text-xs text-gray-400">Name</p>
+                  <p className="text-xs text-gray-400">الاسم</p>
                   <p className="font-medium text-gray-800 mt-1">
                     {selected.name}
                   </p>
                 </div>
 
                 <div className="bg-gray-50 rounded-xl p-4">
-                  <p className="text-xs text-gray-400">Email</p>
+                  <p className="text-xs text-gray-400">البريد الإلكتروني</p>
                   <a
                     href={`mailto:${selected.email}`}
                     className="font-medium text-[#0C4A2E] mt-1 block break-all"
@@ -409,7 +409,7 @@ export function AdminMessagesPage() {
 
                 {selected.phone && (
                   <div className="bg-gray-50 rounded-xl p-4 sm:col-span-2">
-                    <p className="text-xs text-gray-400">Phone</p>
+                    <p className="text-xs text-gray-400">الهاتف</p>
                     <a
                       href={`tel:${selected.phone}`}
                       className="font-medium text-[#0C4A2E] mt-1 block"
@@ -422,7 +422,7 @@ export function AdminMessagesPage() {
 
               <div>
                 <p className="text-sm font-medium text-gray-700 mb-2">
-                  Message
+                  الرسالة
                 </p>
                 <div className="border border-gray-100 rounded-2xl p-5 text-gray-700 whitespace-pre-wrap leading-7">
                   {selected.message}
@@ -434,7 +434,7 @@ export function AdminMessagesPage() {
                   href={`mailto:${selected.email}`}
                   className="text-center px-5 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24]"
                 >
-                  Reply by Email
+                  الرد بالبريد الإلكتروني
                 </a>
 
                 <button
@@ -442,7 +442,7 @@ export function AdminMessagesPage() {
                   onClick={() => deleteMessage(selected)}
                   className="px-5 py-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50"
                 >
-                  Delete Message
+                  حذف الرسالة
                 </button>
               </div>
             </div>

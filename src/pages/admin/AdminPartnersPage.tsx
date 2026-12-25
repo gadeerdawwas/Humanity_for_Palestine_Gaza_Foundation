@@ -219,7 +219,7 @@ export function AdminPartnersPage() {
 
     if (!file.type.startsWith('image/')) {
       setError(
-        'Please select a valid image.'
+        'يرجى اختيار صورة صالحة.'
       );
       return;
     }
@@ -229,7 +229,7 @@ export function AdminPartnersPage() {
       5 * 1024 * 1024
     ) {
       setError(
-        'Partner image must be smaller than 5 MB.'
+        'يجب أن تكون صورة الشريك أقل من 5 ميجابايت.'
       );
       return;
     }
@@ -278,7 +278,7 @@ export function AdminPartnersPage() {
 
       setError(
         uploadError?.message ||
-          'Failed to upload image.'
+          'فشل رفع الصورة.'
       );
     } finally {
       setUploading(false);
@@ -294,7 +294,7 @@ export function AdminPartnersPage() {
 
     if (!form.image_url) {
       setError(
-        'Partner image or logo is required.'
+        'صورة الشريك أو شعاره مطلوب.'
       );
       return;
     }
@@ -348,7 +348,7 @@ export function AdminPartnersPage() {
         if (error) throw error;
 
         setSuccess(
-          'Partner updated successfully.'
+          'تم تحديث الشريك بنجاح.'
         );
       } else {
         const { error } = await supabase
@@ -358,7 +358,7 @@ export function AdminPartnersPage() {
         if (error) throw error;
 
         setSuccess(
-          'Partner added successfully.'
+          'تمت إضافة الشريك بنجاح.'
         );
       }
 
@@ -375,7 +375,7 @@ export function AdminPartnersPage() {
     } catch (saveError: any) {
       setError(
         saveError?.message ||
-          'Failed to save partner.'
+          'فشل حفظ الشريك.'
       );
     } finally {
       setSaving(false);
@@ -421,7 +421,7 @@ export function AdminPartnersPage() {
   ) => {
     if (
       !window.confirm(
-        'Delete this partner?'
+        'حذف هذا الشريك؟'
       )
     ) {
       return;
@@ -448,16 +448,16 @@ export function AdminPartnersPage() {
   };
 
   return (
-    <AdminLayout title="Partners">
+    <AdminLayout title="الشركاء">
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-gray-800">
-            Partners
+            الشركاء
           </h2>
 
           <p className="text-sm text-gray-500 mt-1">
-            Manage partner organizations and individual supporters.
+            إدارة المؤسسات الشريكة والداعمين الأفراد.
           </p>
         </div>
 
@@ -467,7 +467,7 @@ export function AdminPartnersPage() {
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0C4A2E] text-white"
         >
           <Plus size={18} />
-          Add Partner
+          إضافة شريك
         </button>
       </div>
 
@@ -485,7 +485,7 @@ export function AdminPartnersPage() {
 
       {loading ? (
         <div className="bg-white rounded-2xl p-12 text-center text-gray-500">
-          Loading partners...
+          جاري تحميل الشركاء...
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
@@ -502,7 +502,7 @@ export function AdminPartnersPage() {
                     }
                     alt={
                       partner.name_en ||
-                      'Partner'
+                      'الشريك'
                     }
                     className={
                       partner.type ===
@@ -521,7 +521,7 @@ export function AdminPartnersPage() {
                   <h3 className="font-semibold text-gray-800 mt-2">
                     {partner.name_en ||
                       partner.name_ar ||
-                      'Unnamed Partner'}
+                      'شريك بدون اسم'}
                   </h3>
 
                   {partner.role_en && (
@@ -594,8 +594,8 @@ export function AdminPartnersPage() {
             <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <h3 className="text-xl font-bold text-[#073B2A]">
                 {editing
-                  ? 'Edit Partner'
-                  : 'Add Partner'}
+                  ? 'تعديل الشريك'
+                  : 'إضافة شريك'}
               </h3>
 
               <button
@@ -618,7 +618,7 @@ export function AdminPartnersPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Partner Type
+                  نوع الشريك
                 </label>
 
                 <select
@@ -630,18 +630,18 @@ export function AdminPartnersPage() {
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-[#0C4A2E]"
                 >
                   <option value="organization">
-                    Organization
+                    مؤسسة
                   </option>
 
                   <option value="person">
-                    Person
+                    فرد
                   </option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Image / Logo
+                  الصورة / الشعار
                 </label>
 
                 {form.image_url && (
@@ -650,7 +650,7 @@ export function AdminPartnersPage() {
                       src={
                         form.image_url
                       }
-                      alt="Preview"
+                      alt="معاينة"
                       className="max-w-full max-h-full object-contain"
                     />
                   </div>
@@ -668,8 +668,8 @@ export function AdminPartnersPage() {
                   />
 
                   {uploading
-                    ? 'Uploading...'
-                    : 'Upload Image'}
+                    ? 'جاري الرفع...'
+                    : 'رفع صورة'}
 
                   <input
                     type="file"
@@ -685,7 +685,7 @@ export function AdminPartnersPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Name
+                    الاسم بالإنجليزية
                   </label>
 
                   <input
@@ -702,7 +702,7 @@ export function AdminPartnersPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Name
+                    الاسم بالعربية
                   </label>
 
                   <input
@@ -720,7 +720,7 @@ export function AdminPartnersPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Role
+                    الدور بالإنجليزية
                   </label>
 
                   <input
@@ -737,7 +737,7 @@ export function AdminPartnersPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Role
+                    الدور بالعربية
                   </label>
 
                   <input
@@ -756,7 +756,7 @@ export function AdminPartnersPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Website / Profile URL
+                  رابط الموقع / الحساب
                 </label>
 
                 <input
@@ -777,7 +777,7 @@ export function AdminPartnersPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Display Order
+                    ترتيب العرض
                   </label>
 
                   <input
@@ -807,7 +807,7 @@ export function AdminPartnersPage() {
                   />
 
                   <span className="text-sm font-medium text-gray-700">
-                    Visible on Website
+                    ظاهر على الموقع
                   </span>
                 </label>
               </div>
@@ -826,7 +826,7 @@ export function AdminPartnersPage() {
                   }
                   className="px-5 py-3 rounded-xl border border-gray-200"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -838,10 +838,10 @@ export function AdminPartnersPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editing
-                      ? 'Update Partner'
-                      : 'Save Partner'}
+                      ? 'تحديث الشريك'
+                      : 'حفظ الشريك'}
                 </button>
               </div>
             </form>

@@ -86,7 +86,7 @@ export function AdminGalleryPage() {
 
     if (loadError) {
       console.error('LOAD GALLERY ERROR:', loadError);
-      setError(loadError.message || 'Failed to load gallery.');
+      setError(loadError.message || 'فشل تحميل المعرض.');
       setItems([]);
     } else {
       setItems((data as GalleryImage[]) || []);
@@ -169,13 +169,13 @@ export function AdminGalleryPage() {
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
     if (!allowedTypes.includes(selectedFile.type)) {
-      setError('Please upload a JPG, PNG, or WEBP image.');
+      setError('يرجى رفع صورة بصيغة JPG أو PNG أو WEBP.');
       event.target.value = '';
       return;
     }
 
     if (selectedFile.size > 5 * 1024 * 1024) {
-      setError('Image size must be less than 5 MB.');
+      setError('يجب أن يكون حجم الصورة أقل من 5 ميجابايت.');
       event.target.value = '';
       return;
     }
@@ -207,7 +207,7 @@ export function AdminGalleryPage() {
       .getPublicUrl(path);
 
     if (!data.publicUrl) {
-      throw new Error('Could not create a public URL for the gallery image.');
+      throw new Error('تعذّر إنشاء رابط للصورة.');
     }
 
     return {
@@ -251,7 +251,7 @@ export function AdminGalleryPage() {
       }
 
       if (!imageUrl) {
-        throw new Error('Please select an image.');
+        throw new Error('يرجى اختيار صورة.');
       }
 
       const payload = {
@@ -275,7 +275,7 @@ export function AdminGalleryPage() {
           await deleteStorageImage(oldImageUrl);
         }
 
-        setSuccess('Gallery image updated successfully.');
+        setSuccess('تم تحديث صورة المعرض بنجاح.');
       } else {
         const { error: insertError } = await supabase
           .from('gallery_images')
@@ -283,7 +283,7 @@ export function AdminGalleryPage() {
 
         if (insertError) throw insertError;
 
-        setSuccess('Gallery image added successfully.');
+        setSuccess('تمت إضافة الصورة إلى المعرض بنجاح.');
       }
 
       await loadGallery();
@@ -300,7 +300,7 @@ export function AdminGalleryPage() {
 
       setError(
         saveError?.message ||
-          'Failed to save gallery image. Please try again.'
+          'فشل حفظ الصورة. حاول مرة أخرى.'
       );
     } finally {
       setSaving(false);
@@ -309,7 +309,7 @@ export function AdminGalleryPage() {
 
   const handleDelete = async (item: GalleryImage) => {
     const confirmed = window.confirm(
-      'Are you sure you want to delete this gallery image?'
+      'هل أنت متأكد من حذف هذه الصورة من المعرض؟'
     );
 
     if (!confirmed) return;
@@ -332,12 +332,12 @@ export function AdminGalleryPage() {
         previous.filter((galleryItem) => galleryItem.id !== item.id)
       );
 
-      setSuccess('Gallery image deleted successfully.');
+      setSuccess('تم حذف الصورة من المعرض بنجاح.');
     } catch (deleteError: any) {
       console.error('DELETE GALLERY ERROR:', deleteError);
       setError(
         deleteError?.message ||
-          'Failed to delete gallery image. Please try again.'
+          'فشل حذف الصورة. حاول مرة أخرى.'
       );
     } finally {
       setDeletingId(null);
@@ -358,14 +358,14 @@ export function AdminGalleryPage() {
   }, [items, search]);
 
   return (
-    <AdminLayout title="Gallery">
+    <AdminLayout title="المعرض">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-lg font-semibold text-gray-800">
-            Manage Gallery
+            إدارة المعرض
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Upload, edit and organize images displayed on the website.
+            ارفع وعدّل ونظّم الصور المعروضة على الموقع.
           </p>
         </div>
 
@@ -375,7 +375,7 @@ export function AdminGalleryPage() {
           className="flex items-center justify-center gap-2 bg-[#0C4A2E] text-white px-5 py-3 rounded-xl hover:bg-[#083A24] transition"
         >
           <Plus size={18} />
-          Add Image
+          إضافة صورة
         </button>
       </div>
 
@@ -396,21 +396,21 @@ export function AdminGalleryPage() {
           <div className="relative max-w-md">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search gallery..."
-              className="w-full border border-gray-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
+              placeholder="بحث في المعرض..."
+              className="w-full border border-gray-200 rounded-xl py-3 ps-11 pe-4 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
             />
           </div>
         </div>
 
         {loading ? (
           <div className="p-12 text-center text-gray-500">
-            Loading gallery...
+            جاري تحميل المعرض...
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="py-16 px-6 text-center">
@@ -418,10 +418,10 @@ export function AdminGalleryPage() {
               <Images className="text-[#0C4A2E]" size={26} />
             </div>
             <h3 className="font-semibold text-gray-800 mt-4">
-              No gallery images found
+              لا يوجد صور بالمعرض
             </h3>
             <p className="text-sm text-gray-500 mt-1">
-              Add your first image to start building the website gallery.
+              أضف أول صورة لتبدأ بناء معرض الموقع.
             </p>
           </div>
         ) : (
@@ -434,7 +434,7 @@ export function AdminGalleryPage() {
                 <div className="aspect-[4/3] bg-gray-100 overflow-hidden">
                   <img
                     src={item.image_url}
-                    alt={item.caption_en || item.caption_ar || 'Gallery'}
+                    alt={item.caption_en || item.caption_ar || 'المعرض'}
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
                     loading="lazy"
                   />
@@ -442,7 +442,7 @@ export function AdminGalleryPage() {
 
                 <div className="p-4">
                   <p className="font-medium text-gray-800 line-clamp-1">
-                    {item.caption_en || 'Untitled image'}
+                    {item.caption_en || 'صورة بدون عنوان'}
                   </p>
 
                   <p
@@ -468,7 +468,7 @@ export function AdminGalleryPage() {
                           )
                         }
                         className="p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-                        title="View image"
+                        title="عرض الصورة"
                       >
                         <Eye size={17} />
                       </button>
@@ -477,7 +477,7 @@ export function AdminGalleryPage() {
                         type="button"
                         onClick={() => openEditModal(item)}
                         className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
-                        title="Edit image"
+                        title="تعديل الصورة"
                       >
                         <Pencil size={17} />
                       </button>
@@ -487,7 +487,7 @@ export function AdminGalleryPage() {
                         onClick={() => handleDelete(item)}
                         disabled={deletingId === item.id}
                         className="p-2 rounded-lg text-red-500 hover:bg-red-50 disabled:opacity-40"
-                        title="Delete image"
+                        title="حذف الصورة"
                       >
                         <Trash2 size={17} />
                       </button>
@@ -506,12 +506,12 @@ export function AdminGalleryPage() {
             <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-[#073B2A]">
-                  {editingItem ? 'Edit Gallery Image' : 'Add Gallery Image'}
+                  {editingItem ? 'تعديل صورة المعرض' : 'إضافة صورة للمعرض'}
                 </h3>
                 <p className="text-sm text-gray-500 mt-1">
                   {editingItem
-                    ? 'Update the image details or replace the current image.'
-                    : 'Upload an image and add optional bilingual captions.'}
+                    ? 'حدّث تفاصيل الصورة أو بدّل الصورة الحالية.'
+                    : 'ارفع صورة وأضف وصفًا اختياريًا بالعربية والإنجليزية.'}
                 </p>
               </div>
 
@@ -528,14 +528,14 @@ export function AdminGalleryPage() {
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Image
+                  الصورة
                 </label>
 
                 <label className="border-2 border-dashed border-gray-200 rounded-2xl min-h-52 flex items-center justify-center cursor-pointer hover:border-[#0C4A2E] transition overflow-hidden bg-gray-50/40">
                   {preview ? (
                     <img
                       src={preview}
-                      alt="Gallery preview"
+                      alt="معاينة المعرض"
                       className="w-full max-h-80 object-cover"
                     />
                   ) : (
@@ -545,10 +545,10 @@ export function AdminGalleryPage() {
                         className="mx-auto text-[#073B2A]"
                       />
                       <p className="font-medium text-gray-700 mt-3">
-                        Select gallery image
+                        اختر صورة للمعرض
                       </p>
                       <p className="text-xs text-gray-400 mt-1">
-                        JPG, PNG or WEBP · Maximum 5 MB
+                        JPG أو PNG أو WEBP · بحد أقصى 5 ميجابايت
                       </p>
                     </div>
                   )}
@@ -563,7 +563,7 @@ export function AdminGalleryPage() {
 
                 {editingItem && !image && (
                   <p className="text-xs text-gray-400 mt-2">
-                    The current image will remain unless you choose a new one.
+                    ستبقى الصورة الحالية ما لم تختر صورة جديدة.
                   </p>
                 )}
               </div>
@@ -571,20 +571,20 @@ export function AdminGalleryPage() {
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    English Caption
+                    الوصف بالإنجليزية
                   </label>
                   <input
                     name="caption_en"
                     value={form.caption_en}
                     onChange={handleChange}
                     className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-[#0C4A2E] focus:ring-2 focus:ring-[#0C4A2E]/10"
-                    placeholder="Optional caption"
+                    placeholder="وصف اختياري"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Arabic Caption
+                    الوصف بالعربية
                   </label>
                   <input
                     name="caption_ar"
@@ -599,7 +599,7 @@ export function AdminGalleryPage() {
 
               <div className="max-w-xs">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Display Order
+                  ترتيب العرض
                 </label>
                 <input
                   type="number"
@@ -624,7 +624,7 @@ export function AdminGalleryPage() {
                   disabled={saving}
                   className="px-5 py-3 rounded-xl border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
                 >
-                  Cancel
+                  إلغاء
                 </button>
 
                 <button
@@ -633,10 +633,10 @@ export function AdminGalleryPage() {
                   className="px-6 py-3 rounded-xl bg-[#0C4A2E] text-white font-medium hover:bg-[#083A24] disabled:opacity-50"
                 >
                   {saving
-                    ? 'Saving...'
+                    ? 'جاري الحفظ...'
                     : editingItem
-                      ? 'Update Image'
-                      : 'Save Image'}
+                      ? 'تحديث الصورة'
+                      : 'حفظ الصورة'}
                 </button>
               </div>
             </form>
