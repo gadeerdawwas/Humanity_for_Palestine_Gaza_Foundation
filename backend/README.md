@@ -1,0 +1,110 @@
+# Humanity for Palestine – API (Laravel + MySQL)
+
+هاد الـ API بدل Supabase. الواجهة (React) ما تغيّر فيها غير ملف واحد: `src/lib/supabase.ts`، صار يحكي مع هاد الـ API بنفس الأوامر اللي الصفحات بتستخدمها.
+
+## شو فيه
+
+| الجزء | الملف |
+|---|---|
+| الجداول الـ 12 | `database/migrations/2026_12_25_120000_create_site_tables.php` |
+| مين بيقدر يقرأ ويكتب بكل جدول | `config/tables.php` |
+| قراءة وإضافة وتعديل وحذف | `app/Http/Controllers/Api/TableController.php` (`/api/db/{table}`) |
+| دخول الأدمن (Sanctum token) | `app/Http/Controllers/Api/AuthController.php` (`/api/auth/login`) |
+| رفع الصور | `app/Http/Controllers/Api/StorageController.php` (بتنحفظ بـ `public/uploads/{bucket}/`) |
+
+الحماية:
+- الزوار بيقدروا يقرأوا المحتوى العام بس، ويبعتوا رسالة تواصل (الاسم، الإيميل، الجوال، الرسالة بس).
+- الرسائل والمشتركين ما بيشوفهم غير الأدمن.
+- أي إضافة أو تعديل أو حذف أو رفع صور بدّه دخول أدمن.
+- الأدمن هو اللي اسمه بجدول `admin_users`، وما في تسجيل حسابات من الموقع.
+
+## تشغيل على جهازك
+
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+# عبّي DB_DATABASE و DB_USERNAME و DB_PASSWORD بالـ .env
+php artisan migrate
+php artisan admin:create your-email@example.org   # بيسألك عن كلمة السر
+php artisan serve
+```
+
+وبالواجهة (مجلد المشروع الرئيسي) اعملي ملف `.env` فيه:
+
+```
+VITE_API_URL=http://localhost:8000/api
+```
+
+وبعدين `npm run dev`.
+
+## نقل الداتا من Supabase
+
+1. من Supabase: **Table Editor** ← افتحي كل جدول ← **Export to CSV**. سمّي كل ملف باسم الجدول، مثلاً `projects.csv`، `initiatives.csv`، `site_settings.csv`.
+2. حطي الملفات بـ `backend/storage/app/import/`.
+3. جربي أول بدون حفظ:
+   ```bash
+   php artisan supabase:import-csv --dry-run
+   ```
+   بيطلعلك عدد الصفوف لكل جدول، وأي عمود ما إله مكان بـ MySQL.
+4. الاستيراد الفعلي:
+   ```bash
+   php artisan supabase:import-csv
+   ```
+5. الصور: هالأمر بينزل كل صورة رابطها لسا على Supabase Storage، وبيحفظها بـ `public/uploads`، وبيغيّر الرابط بالداتا:
+   ```bash
+   php artisan supabase:import-images --dry-run
+   php artisan supabase:import-images
+   ```
+   لازم مشروع Supabase يضل شغّال لحد ما يخلص هاد الأمر.
+6. اعملي حساب الأدمن: `php artisan admin:create your-email@example.org`. حسابات Supabase القديمة ما بتنتقل.
+
+## الرفع على هوستنجر
+
+الفكرة: الموقع على الدومين الرئيسي، والـ API على دومين فرعي، مثلاً `api.example.org`.
+
+### الـ API
+1. من hPanel: اعملي قاعدة MySQL (اسم القاعدة، المستخدم، كلمة السر).
+2. اعملي دومين فرعي `api` واختاري PHP 8.3 أو أحدث (Laravel 13 بدّه 8.3).
+3. ارفعي محتوى مجلد `backend` كله على مجلد الدومين الفرعي. ملف `.htaccess` اللي بأول المجلد بيوجّه كل الطلبات لـ `public/`، فملف `.env` والكود ما بينفتحوا من المتصفح.
+4. إذا خطتك فيها SSH:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   إذا ما في SSH: اعملي `composer install --no-dev` على جهازك، وارفعي مجلد `vendor` كمان.
+5. بالـ `.env` على السيرفر:
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://api.example.org
+   CORS_ALLOWED_ORIGINS=https://example.org,https://www.example.org
+   DB_CONNECTION=mysql
+   DB_HOST=localhost
+   DB_DATABASE=...
+   DB_USERNAME=...
+   DB_PASSWORD=...
+   ```
+6. ```bash
+   php artisan migrate --force
+   php artisan admin:create your-email@example.org
+   php artisan config:cache
+   php artisan route:cache
+   ```
+7. تأكدي إنه مجلدات `storage` و `bootstrap/cache` و `public/uploads` السيرفر بيقدر يكتب فيهم.
+8. جربي: `https://api.example.org/api/db/services` لازم يرجّع JSON.
+
+### الواجهة
+1. بمجلد المشروع الرئيسي اعملي `.env.production`:
+   ```
+   VITE_API_URL=https://api.example.org/api
+   ```
+2. `npm install` وبعدين `npm run build`.
+3. ارفعي محتوى مجلد `dist` على `public_html` تبع الدومين الرئيسي. ملف `.htaccess` (جاي من `public/`) بيخلي روابط مثل `/admin` و `/projects/...` تشتغل لما تعملي refresh.
+
+## ملاحظات
+- ما في تسجيل حسابات من الموقع. أي أدمن جديد بينعمل بـ `php artisan admin:create`.
+- دخول الأدمن بيضل 7 أيام (`SANCTUM_TOKEN_MINUTES`).
+- الصور المسموحة: jpg, jpeg, png, gif, webp, svg, avif, ico لحد 20MB.

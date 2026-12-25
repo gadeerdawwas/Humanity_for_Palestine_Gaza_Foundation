@@ -1,0 +1,6 @@
+# For hosting where the (sub)domain folder is this folder and not public/:
+# every request is served from public/, so .env and the code stay unreachable.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
