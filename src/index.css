@@ -2452,8 +2452,8 @@ html[dir="rtl"] .project-detail-not-found p {
 
 .future-projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
 }
 
 .future-project-card {
@@ -2477,7 +2477,7 @@ html[dir="rtl"] .project-detail-not-found p {
 
 .future-project-image-wrap {
     position: relative;
-    height: 300px;
+    height: 220px;
     overflow: hidden;
     background: #e9ece7;
 }
@@ -2682,12 +2682,18 @@ html[dir="rtl"] .project-detail-not-found p {
     text-align: center;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .future-projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .future-project-image-wrap {
-        height: 260px;
+        height: 210px;
+    }
+}
+
+@media (max-width: 640px) {
+    .future-projects-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -2699,7 +2705,7 @@ html[dir="rtl"] .project-detail-not-found p {
         border-radius: 22px;
     }
     .future-project-image-wrap {
-        height: 220px;
+        height: 190px;
     }
     .future-project-content {
         padding: 20px;
@@ -5747,5 +5753,55 @@ html[dir="ltr"] .visual-caption {
         animation: none;
         opacity: 1;
         transform: none;
+    }
+}
+
+/* ---------- Hero: tatreez thread animations ---------- */
+@keyframes tz-draw {
+    from { stroke-dashoffset: 1600; }
+}
+
+@keyframes tz-stitch {
+    from { stroke-dashoffset: 700; }
+}
+
+@keyframes tz-pop {
+    from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes tz-rise {
+    from { opacity: 0; transform: translateY(22px); }
+}
+
+.tz-thread {
+    stroke-dasharray: 1600;
+    animation: tz-draw 3.2s cubic-bezier(0.6, 0.1, 0.3, 1) both;
+}
+
+.tz-run {
+    animation: tz-stitch 2.4s ease-out 0.4s both;
+}
+
+.tz-tag {
+    animation: tz-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.tz-rise {
+    animation: tz-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.tz-pic {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tz-thread,
+    .tz-run,
+    .tz-tag,
+    .tz-rise {
+        animation: none;
+    }
+    .tz-pic {
+        transition: none;
     }
 }
