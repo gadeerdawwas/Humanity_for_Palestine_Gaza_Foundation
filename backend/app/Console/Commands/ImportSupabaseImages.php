@@ -64,7 +64,14 @@ class ImportSupabaseImages extends Command
                             return $url;
                         }
 
-                        $response = Http::timeout(60)->get($url);
+                        try {
+                            $response = Http::timeout(60)->retry(2, 1000, throw: false)->get($url);
+                        } catch (\Throwable $e) {
+                            $this->warn("could not download: $url (".$e->getMessage().')');
+                            $failed++;
+
+                            return $url;
+                        }
                         if (! $response->successful()) {
                             $this->warn("could not download: $url");
                             $failed++;

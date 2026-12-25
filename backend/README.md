@@ -42,24 +42,31 @@ VITE_API_URL=http://localhost:8000/api
 
 ## نقل الداتا من Supabase
 
-1. من Supabase: **Table Editor** ← افتحي كل جدول ← **Export to CSV**. سمّي كل ملف باسم الجدول، مثلاً `projects.csv`، `initiatives.csv`، `site_settings.csv`.
-2. حطي الملفات بـ `backend/storage/app/import/`.
-3. جربي أول بدون حفظ:
+**الطريقة الأسهل: ملف JSON واحد** (فيه كل الجداول، مثلاً `{"projects": [...], "services": [...]}`):
+
+1. حطي الملف بـ `backend/storage/app/import/supabase-export.json` (المجلد ما بينرفع على GitHub).
+2. جربي أول بدون حفظ، وبعدين الاستيراد الفعلي:
    ```bash
-   php artisan supabase:import-csv --dry-run
+   php artisan supabase:import-json --dry-run
+   php artisan supabase:import-json
    ```
-   بيطلعلك عدد الصفوف لكل جدول، وأي عمود ما إله مكان بـ MySQL.
-4. الاستيراد الفعلي:
-   ```bash
-   php artisan supabase:import-csv
-   ```
-5. الصور: هالأمر بينزل كل صورة رابطها لسا على Supabase Storage، وبيحفظها بـ `public/uploads`، وبيغيّر الرابط بالداتا:
-   ```bash
-   php artisan supabase:import-images --dry-run
-   php artisan supabase:import-images
-   ```
-   لازم مشروع Supabase يضل شغّال لحد ما يخلص هاد الأمر.
-6. اعملي حساب الأدمن: `php artisan admin:create your-email@example.org`. حسابات Supabase القديمة ما بتنتقل.
+   بيطلعلك عدد الصفوف لكل جدول، وأي عمود ما إله مكان بـ MySQL. لو شغّلتيه مرتين ما بيكرر إشي: الصف الموجود بيتحدّث.
+
+**أو ملفات CSV:** من Supabase **Table Editor** ← **Export to CSV** لكل جدول، وسمّي الملف باسم الجدول (`projects.csv`)، وحطيهم بنفس المجلد، وشغّلي `php artisan supabase:import-csv --dry-run` وبعدين بدون `--dry-run`.
+
+**الصور:** هالأمر بينزّل كل صورة رابطها لسا على Supabase Storage، وبيحفظها بـ `public/uploads`، وبيغيّر الرابط بالداتا. لو صورة ما نزلت بيضل رابطها زي ما هو، وبتقدري تعيدي الأمر:
+```bash
+php artisan supabase:import-images --dry-run
+php artisan supabase:import-images
+```
+لازم مشروع Supabase يضل شغّال لحد ما يخلص هاد الأمر.
+
+**الأدمن:** `php artisan admin:create your-email@example.org`. حسابات Supabase القديمة ما بتنتقل.
+
+**لما تنقلي الداتابيس من جهازك للسيرفر:** روابط الصور محفوظة وقدامها عنوان الـ API (`APP_URL`). غيّريه مرة وحدة على السيرفر:
+```bash
+php artisan uploads:change-url http://localhost:8000 https://api.your-domain.com
+```
 
 ## الرفع على هوستنجر
 
