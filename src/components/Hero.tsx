@@ -108,7 +108,7 @@ export function Hero({
 
             <a
               className="outline-button"
-              href="#services"
+              href="#initiatives"
             >
               {copy.hero.services}
             </a>
@@ -148,13 +148,7 @@ export function Hero({
 
           <div className="visual-caption">
             <span>
-              Humanity / Dignity / Hope
-            </span>
-
-            <i />
-
-            <span>
-              01
+              {copy.hero.impact}
             </span>
           </div>
         </div>

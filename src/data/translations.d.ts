@@ -1,7 +1,7 @@
 declare module '@/data/translations' {
   export interface NavCopy { home: string; about: string; services: string; projects: string; gallery: string; contact: string; donate: string; }
   export interface IdentityCopy { name: string; place: string; tagline: string; }
-  export interface HeroCopy { eyebrow: string; lineOne: string; lineTwo: string; description: string; donate: string; services: string; discover: string; }
+  export interface HeroCopy { eyebrow: string; lineOne: string; lineTwo: string; description: string; donate: string; services: string; discover: string; impact: string; }
   export interface ServiceItem { number: string; title: string; description: string; accent: string; icon: string; }
   export interface ServicesCopy { kicker: string; title: string; intro: string; items: ServiceItem[]; }
   export interface ProjectItem { title: string; category: string; accent: string; status: 'ongoing' | 'completed'; image: string; description: string; }
